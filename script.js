@@ -12,8 +12,35 @@ function toast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => box.classList.remove('on'), 3200);
 }
-/* Nút chờ bổ sung: tìm kiếm, ngôn ngữ, sáng/tối, mạng xã hội */
-$$('[data-soon]').forEach(b => b.addEventListener('click', () => toast(b.dataset.soon)));
+/* Nút chờ bổ sung: tìm kiếm, ngôn ngữ, mạng xã hội, Chatbox AI */
+$$('[data-soon]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toast(b.dataset.soon); }));
+
+/* Logo nền tảng: có tệp thì thay biểu tượng, chưa có thì giữ biểu tượng */
+$$('.plat .art img').forEach(img => {
+  const ok = () => { img.hidden = false; img.parentElement.classList.add('has-logo'); };
+  img.addEventListener('load', ok);
+  img.addEventListener('error', () => { img.hidden = true; });
+  if (img.complete && img.naturalWidth) ok();
+});
+
+/* Nút nổi: chỉ hiện sau khi cuộn qua khối video / đầu trang; có nút về đầu trang */
+const fab = $('#fab');
+if (fab) {
+  const gate = $('.hero .reel') || $('.band') || $('.hero');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tick = false;
+  const sync = () => {
+    tick = false;
+    const on = gate ? gate.getBoundingClientRect().bottom < 0 : scrollY > 400;
+    fab.classList.toggle('on', on);
+    fab.inert = !on;
+  };
+  const ask = () => { if (!tick) { tick = true; requestAnimationFrame(sync); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  sync();
+  $('#toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
+}
 
 /* Sao chép đường dẫn trang đang xem */
 function copyByHand(text) {
@@ -55,6 +82,7 @@ if (intro) {
     intro.classList.add('out');
     timers.push(setTimeout(() => intro.classList.add('gone'), 650));
     document.documentElement.style.overflow = '';
+    document.dispatchEvent(new Event('intro-done'));
   };
   const play = () => {
     clear();
@@ -97,9 +125,52 @@ $$('.reel').forEach(reel => {
     video.src = file;
     video.controls = true;
     video.playsInline = true;
+    const kids = [...reel.childNodes];
+    video.addEventListener('error', () => { reel.replaceChildren(...kids); toast('Chưa tải được video. Kiểm tra lại tệp ' + file); });
     reel.replaceChildren(video);
     video.play().catch(() => {});
   });
+});
+
+/* Chatbox AI: trả lời theo bộ câu hỏi có sẵn (chưa kết nối AI) */
+const chat = $('#chatbox');
+if (chat) {
+  const qa = JSON.parse(chat.dataset.qa), log = $('.log', chat), sugg = $('.sugg', chat), input = $('input', chat);
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9 ]+/g, ' ');
+  const words = s => norm(s).split(' ').filter(w => w.length > 1);
+  const say = (text, who) => { const m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; };
+  const answer = q => {
+    const w = new Set(words(q)); let best = null, top = 0;
+    qa.forEach(([k, a]) => { const kw = words(k), s = kw.filter(x => w.has(x)).length / (kw.length || 1); if (s > top) { top = s; best = a; } });
+    return top >= 0.34 ? best : 'Mình chưa có câu trả lời cho câu này. Bạn thử chọn một câu gợi ý bên dưới nhé.';
+  };
+  const ask = q => { q = q.trim(); if (!q) return; say(q, 'me'); setTimeout(() => say(answer(q), 'bot'), 350); };
+  say('Xin chào! Mình có thể giải đáp nhanh các thuật ngữ về xuất bản số. Bạn muốn hỏi gì?', 'bot');
+  qa.forEach(([k]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.addEventListener('click', () => ask(k)); sugg.appendChild(b); });
+  $('form', chat).addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
+  let opener = null;
+  const open = (from) => { opener = from || null; chat.hidden = false; $$('[data-chat]').forEach(b => b.setAttribute('aria-expanded', 'true')); input.focus(); };
+  const close = () => { chat.hidden = true; $$('[data-chat]').forEach(b => b.setAttribute('aria-expanded', 'false')); if (opener) opener.focus(); };
+  $$('[data-chat]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); chat.hidden ? open(b) : close(); }));
+  $('[data-chat-close]', chat).addEventListener('click', close);
+  chat.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+
+/* Video giới thiệu tự phát (tắt tiếng theo quy định trình duyệt, có nút bật tiếng) khi vào web */
+$$('.reel[data-autoplay]').forEach(reel => {
+  let started = false;
+  const start = () => {
+    if (started || !$('.playline', reel)) return; started = true;
+    const video = document.createElement('video');
+    video.src = reel.dataset.video;
+    video.muted = true; video.loop = true; video.autoplay = true; video.controls = true; video.playsInline = true;
+    const kids = [...reel.childNodes];
+    video.addEventListener('error', () => reel.replaceChildren(...kids));
+    reel.replaceChildren(video);
+    video.play().catch(() => {});
+  };
+  if (!intro || intro.classList.contains('gone')) start();
+  else document.addEventListener('intro-done', start, { once: true });
 });
 
 /* Mạng lưới kết nối: chọn một cặp liên kết để mở thẻ tóm tắt */

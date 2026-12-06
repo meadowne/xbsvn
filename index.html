@@ -27,6 +27,8 @@
 <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><circle cx="12.5" cy="10" r="2.5"/><path d="M8.5 17c1-4 7-4 8 0M3 7h3M3 12h3M3 17h3"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 4 3.5 14 0 18M12 3c-3.5 4-3.5 14 0 18"/></symbol>
 <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></symbol>
@@ -59,12 +61,8 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
   <div class="wrap toprow">
     <a class="brand" href="index.html#top"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="orb" fill="none" stroke="#7fff00" stroke-width="3"><circle cx="32" cy="32" r="29" stroke-dasharray="30 16"/><circle cx="61" cy="32" r="3" fill="#7fff00"/></g><path d="M30 23C25 20 20 20 15 22V43C20 41 25 42 30 45Z" fill="#fff"/><path d="M34 23C39 20 44 20 49 22V43C44 41 39 42 34 45Z" fill="#7fff00"/></svg><span><b>XUẤT BẢN SỐ VIỆT NAM</b><small>Hành trình của tri thức trong không gian số</small></span></a>
     <div class="topside">
-      <div class="social" aria-label="Mạng xã hội">
-  <button class="iconbtn" aria-label="Facebook" title="Facebook" data-soon="Đường dẫn Facebook sẽ được thêm sau"><span class="fb" aria-hidden="true">f</span></button>
-  <button class="iconbtn" aria-label="Zalo" title="Zalo" data-soon="Đường dẫn Zalo sẽ được thêm sau"><span class="word" aria-hidden="true">Zalo</span></button>
-  <button class="iconbtn" aria-label="Email" title="Email" data-soon="Địa chỉ email sẽ được thêm sau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></button>
-  <button class="iconbtn" aria-label="Sao chép đường dẫn" title="Sao chép đường dẫn" data-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
+      <button class="iconbtn" aria-label="Tìm kiếm" title="Tìm kiếm" data-soon="Tìm kiếm: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button class="iconbtn" aria-label="Ngôn ngữ" title="Ngôn ngữ" data-soon="Ngôn ngữ: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></button>
       <a class="about" href="about-us.html">Chúng tôi</a>
     </div>
   </div>
@@ -79,11 +77,6 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
       <a href="phap-ly.html">Pháp lý</a>
       <a href="multimedia.html">Multimedia</a>
     </nav>
-    <div class="tools">
-      <button class="iconbtn" aria-label="Tìm kiếm" title="Tìm kiếm" data-soon="Tìm kiếm: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></button>
-      <button class="iconbtn" aria-label="Ngôn ngữ" title="Ngôn ngữ" data-soon="Ngôn ngữ: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></button>
-      <button class="iconbtn" aria-label="Chế độ sáng/tối" title="Chế độ sáng/tối" data-soon="Chế độ sáng/tối: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-theme"/></svg></button>
-    </div>
   </div>
 </div>
 <main>
@@ -92,7 +85,7 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
   <div class="wrap">
     <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <!-- Thêm video: điền đường dẫn vào data-video, ví dụ data-video="assets/video.mp4" -->
-<div class="reel" data-video="">
+<div class="reel" data-video="assets/trang-chu/video-gioi-thieu.mp4" data-autoplay>
   <svg class="backdrop" viewBox="0 0 800 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="800" height="370" fill="#0d2630"/>
     <circle cx="150" cy="90" r="190" fill="#21444f" opacity=".7"/><circle cx="690" cy="320" r="210" fill="#15323d"/>
@@ -102,12 +95,12 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
     <g class="drift" style="animation-delay:-6s"><path d="M520 262l70-26 8 66z" fill="#7fff00" opacity=".35"/></g>
     <g class="drift" style="animation-delay:-2s" fill="none" stroke="#ffffff33" stroke-width="2"><path d="M400 120c-50-34-110-34-160-14v150c50-20 110-20 160 14 50-34 110-34 160-14V106c-50-20-110-20-160 14zv150"/></g>
   </svg>
-  <button class="playline" aria-label="Xem video mở đầu"><span aria-hidden="true">XEM</span><span class="pill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span><span aria-hidden="true">VIDEO</span></button>
-  <span class="slotnote">Video sẽ được cập nhật</span>
+  <button class="playline" aria-label="Xem video giới thiệu"><span aria-hidden="true">XEM</span><span class="pill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg></span><span aria-hidden="true">VIDEO</span></button>
+  
 </div>
     <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="intro-text">
-      <p class="lead">Xuất bản số Việt Nam ghi lại nhịp chuyển mình của ngành xuất bản trong kỷ nguyên số qua lăng kính kết nối hệ sinh thái. Tại đây, người đọc có thể theo dõi những chuyển động thời sự mới nhất, chạm vào từng mắt xích vận hành và đối chiếu các góc nhìn chuyên sâu của người trong cuộc. Được thể hiện qua dữ liệu trực quan cùng loạt trải nghiệm đa phương tiện sinh động, chuyên trang là điểm hẹn dành cho sinh viên, cộng đồng người làm sách và độc giả quan tâm tới diện mạo mới của xuất bản Việt Nam.</p>
+      <div class="lead-box"><p class="lead">Xuất bản số Việt Nam ghi lại nhịp chuyển mình của ngành xuất bản trong kỷ nguyên số qua lăng kính kết nối hệ sinh thái. Tại đây, người đọc có thể theo dõi những chuyển động thời sự mới nhất, chạm vào từng mắt xích vận hành và đối chiếu các góc nhìn chuyên sâu của người trong cuộc. Được thể hiện qua dữ liệu trực quan cùng loạt trải nghiệm đa phương tiện sinh động, chuyên trang là điểm hẹn dành cho sinh viên, cộng đồng người làm sách và độc giả quan tâm tới diện mạo mới của xuất bản Việt Nam.</p><a class="btn" href="mang-luoi-lien-ket.html#tong-quan">Tìm hiểu thêm<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
       <div class="device" aria-hidden="true">
   <div class="scene">
     <div class="ring a" id="ringA"></div><div class="ring b" id="ringB"></div>
@@ -204,38 +197,40 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
     <div class="head"><h2 id="plat-title">Nền tảng xuất bản số nổi bật</h2></div>
     <div class="flowbox">
 <article class="plat">
-  <!-- Thêm ảnh: đặt <img src="assets/ten-anh.jpg" alt="..."> vào trong khung .art -->
-  <div class="art" style="--bg:#7fff00;--fg:#071722"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><strong>Waka</strong></div>
+  <!-- Logo: chép tệp vào assets/trang-chu/ đúng tên trong thẻ img; chưa có tệp thì hiện biểu tượng thay thế -->
+  <div class="art" style="--bg:#7fff00;--fg:#071722"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><strong>Waka</strong><img src="assets/trang-chu/waka.png" alt="Logo Waka" hidden></div>
   <div class="info"><h3>Waka</h3><p>Hệ sinh thái xuất bản số đa định dạng với kho e-book, sách nói và truyện tranh bản quyền lớn tại Việt Nam.</p><a class="btn" href="https://waka.vn/" target="_blank" rel="noopener" aria-label="Xem ngay Waka">Xem ngay<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
 </article>
 <article class="plat">
-  <!-- Thêm ảnh: đặt <img src="assets/ten-anh.jpg" alt="..."> vào trong khung .art -->
-  <div class="art" style="--bg:#21444f;--fg:#fff"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-head"/></svg><strong>Fonos</strong></div>
+  <!-- Logo: chép tệp vào assets/trang-chu/ đúng tên trong thẻ img; chưa có tệp thì hiện biểu tượng thay thế -->
+  <div class="art" style="--bg:#21444f;--fg:#fff"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-head"/></svg><strong>Fonos</strong><img src="assets/trang-chu/fonos.png" alt="Logo Fonos" hidden></div>
   <div class="info"><h3>Fonos</h3><p>Ứng dụng sách nói có bản quyền nổi bật hợp tác cùng nhiều nhà xuất bản lớn.</p><a class="btn" href="https://fonos.vn/" target="_blank" rel="noopener" aria-label="Xem ngay Fonos">Xem ngay<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
 </article>
 <article class="plat">
-  <!-- Thêm ảnh: đặt <img src="assets/ten-anh.jpg" alt="..."> vào trong khung .art -->
-  <div class="art" style="--bg:#ecffdb;--fg:#071722"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-head"/></svg><strong>Voiz FM</strong></div>
+  <!-- Logo: chép tệp vào assets/trang-chu/ đúng tên trong thẻ img; chưa có tệp thì hiện biểu tượng thay thế -->
+  <div class="art" style="--bg:#ecffdb;--fg:#071722"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-head"/></svg><strong>Voiz FM</strong><img src="assets/trang-chu/voizfm-logo.jpg" alt="Logo Voiz FM" hidden></div>
   <div class="info"><h3>Voiz FM</h3><p>Nền tảng sách nói và podcast bản quyền chất lượng cao, tập trung vào trải nghiệm nghe tri thức mọi lúc mọi nơi với các đầu sách kinh doanh, kỹ năng, văn học và thiếu nhi.</p><a class="btn" href="https://voiz.vn/" target="_blank" rel="noopener" aria-label="Xem ngay Voiz FM">Xem ngay<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
 </article>
 <article class="plat">
-  <!-- Thêm ảnh: đặt <img src="assets/ten-anh.jpg" alt="..."> vào trong khung .art -->
-  <div class="art" style="--bg:#2b6a63;--fg:#fff"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg><strong>ViLIB</strong></div>
+  <!-- Logo: chép tệp vào assets/trang-chu/ đúng tên trong thẻ img; chưa có tệp thì hiện biểu tượng thay thế -->
+  <div class="art" style="--bg:#2b6a63;--fg:#fff"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg><strong>ViLIB</strong><img src="assets/trang-chu/vilib.png" alt="Logo ViLIB" hidden></div>
   <div class="info"><h3>ViLIB (Thư viện số Việt Nam)</h3><p>Nền tảng thư viện số dùng chung có bản quyền dành cho trường học, phường xã và cơ quan, cho phép mượn đọc e-book trực tuyến và khai thác học liệu tương tác.</p><a class="btn" href="https://vilib.vn/" target="_blank" rel="noopener" aria-label="Xem ngay ViLIB">Xem ngay<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
 </article>
 <article class="plat">
-  <!-- Thêm ảnh: đặt <img src="assets/ten-anh.jpg" alt="..."> vào trong khung .art -->
-  <div class="art" style="--bg:#ffffff;--fg:#15323d"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cloud"/></svg><strong>Amazon KDP</strong></div>
+  <!-- Logo: chép tệp vào assets/trang-chu/ đúng tên trong thẻ img; chưa có tệp thì hiện biểu tượng thay thế -->
+  <div class="art" style="--bg:#ffffff;--fg:#15323d"><span class="spinring"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cloud"/></svg><strong>Amazon KDP</strong><img src="assets/trang-chu/akdp.png" alt="Logo Amazon KDP" hidden></div>
   <div class="info"><h3>Amazon Kindle Direct Publishing (KDP)</h3><p>Nền tảng phát hành nội dung số xuyên biên giới của Amazon, hỗ trợ tác giả và đơn vị làm sách chuẩn hóa e-book để phân phối tới độc giả toàn cầu.</p><a class="btn" href="https://kdp.amazon.com/" target="_blank" rel="noopener" aria-label="Xem ngay Amazon KDP">Xem ngay<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
 </article>
     </div>
     <div class="arrows"><button class="iconbtn" id="prev" aria-label="Nền tảng trước"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button><div class="dots"><button aria-label="Xem Waka"></button><button aria-label="Xem Fonos"></button><button aria-label="Xem Voiz FM"></button><button aria-label="Xem ViLIB"></button><button aria-label="Xem Amazon KDP"></button></div><button class="iconbtn" id="next" aria-label="Nền tảng sau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    <div class="center"><a class="btn" href="mang-luoi-lien-ket.html#nxb-nen-tang">Tìm hiểu thêm thông tin<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
   </div>
 </section>
 
 <section class="block multi">
   <div class="wrap">
     <div class="head"><h2>Trải nghiệm đa phương tiện</h2><a class="btn" href="multimedia.html">Khám phá Multimedia<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
+    <p class="sapo">Những câu chuyện của ngành xuất bản số qua video và phóng sự: sách đi từ bản thảo đến e-book, sách nói, và cách người đọc Việt Nam tiếp cận tri thức trên màn hình.</p>
     <!-- Thêm video: điền đường dẫn vào data-video, ví dụ data-video="assets/video.mp4" -->
 <div class="reel" data-video="">
   <svg class="backdrop" viewBox="0 0 800 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -258,7 +253,7 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
     <div class="head"><h2>Số liệu phác hoạ bức tranh xuất bản số</h2></div>
     <div class="figs">
 <article class="fig"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span><strong data-count="35" data-after="/52">35/52</strong><p class="what">NXB tham gia xuất bản điện tử</p><p class="src">Nguồn: Cập nhật từ Cục Xuất bản, In và Phát hành</p></article>
-<article class="fig"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg></span><strong data-count="5218">5.218</strong><p class="what">xuất bản phẩm điện tử</p><p class="extra">&amp; ~35 triệu lượt truy cập</p><p class="src">Nguồn: Cập nhật từ Cục Xuất bản, In và Phát hành</p></article>
+<article class="fig"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg></span><strong data-count="5218">5.218</strong><p class="what">xuất bản phẩm điện tử</p><p class="src">Nguồn: Cập nhật từ Cục Xuất bản, In và Phát hành</p></article>
 <article class="fig"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg></span><strong data-count="80" data-before="Gần " data-after="%">Gần 80%</strong><p class="what">độc giả trẻ tiếp cận sách qua nền tảng/định dạng số</p><p class="src">Nguồn: Cập nhật từ Cục Xuất bản, In và Phát hành</p></article>
 <article class="fig"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><strong data-count="35" data-before="~" data-after=" triệu">~35 triệu</strong><p class="what">Lượt truy cập xuất bản phẩm điện tử</p><p class="src">Nguồn: Cập nhật từ Cục Xuất bản, In và Phát hành</p></article>
     </div>
@@ -269,12 +264,12 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
   <div class="wrap">
     <div class="head"><h2>Tra cứu nhanh</h2></div>
     <div class="panel">
+<a href="mang-luoi-lien-ket.html"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-net"/></svg></span><span>Mạng lưới liên kết</span></a>
 <a href="phap-ly.html#thuat-ngu"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg></span><span>Thuật ngữ &amp; Định danh</span></a>
 <a href="tin-tuc.html#thoi-su"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-news"/></svg></span><span>Tin tức &amp; Thời sự</span></a>
 <a href="phap-ly.html#van-ban"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scale"/></svg></span><span>Văn bản &amp; Luật mới</span></a>
 <a href="multimedia.html#video"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg></span><span>Video &amp; Phóng sự</span></a>
-<a href="multimedia.html#hoi-dap"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ask"/></svg></span><span>Hỏi - Đáp nhanh</span></a>
-<a href="mang-luoi-lien-ket.html"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-net"/></svg></span><span>Mạng lưới liên kết</span></a>
+<a href="#chatbox" data-chat><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ask"/></svg></span><span>Hỏi - Đáp nhanh</span></a>
     </div>
   </div>
 </section>
@@ -293,8 +288,8 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
         <li><a href="about-us.html">Chúng tôi</a></li>
       </ul>
     </div>
-    <div><h2>Thông tin &amp; Liên hệ</h2><p>Thông tin liên hệ sẽ được cập nhật.</p><div class="social" aria-label="Mạng xã hội">
-  <button class="iconbtn" aria-label="Facebook" title="Facebook" data-soon="Đường dẫn Facebook sẽ được thêm sau"><span class="fb" aria-hidden="true">f</span></button>
+    <div id="lien-he"><h2>Thông tin &amp; Liên hệ</h2><p>Thông tin liên hệ sẽ được cập nhật.</p><div class="social" aria-label="Mạng xã hội">
+  <a class="iconbtn" aria-label="Facebook" title="Facebook" href="https://facebook.com" target="_blank" rel="noopener"><span class="fb" aria-hidden="true">f</span></a>
   <button class="iconbtn" aria-label="Zalo" title="Zalo" data-soon="Đường dẫn Zalo sẽ được thêm sau"><span class="word" aria-hidden="true">Zalo</span></button>
   <button class="iconbtn" aria-label="Email" title="Email" data-soon="Địa chỉ email sẽ được thêm sau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></button>
   <button class="iconbtn" aria-label="Sao chép đường dẫn" title="Sao chép đường dẫn" data-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button>
@@ -302,6 +297,19 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
     <div class="end"><span>© 2026 Xuất bản số Việt Nam. Sản phẩm học thuật mô phỏng.</span><button id="replay">Xem lại hoạt cảnh mở đầu</button></div>
   </div>
 </footer>
+<div class="fab" id="fab" inert aria-label="Lối tắt">
+  <button class="fabbtn up" aria-label="Về đầu trang" id="toTop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg><span class="lbl" aria-hidden="true">Về đầu trang</span></button>
+  <button class="fabbtn " aria-label="Sao chép đường dẫn" data-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><span class="lbl" aria-hidden="true">Sao chép đường dẫn</span></button>
+  <a class="fabbtn " aria-label="Mail" href="#lien-he"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl" aria-hidden="true">Mail</span></a>
+  <a class="fabbtn " aria-label="Facebook" href="https://facebook.com" target="_blank" rel="noopener"><span class="f" aria-hidden="true">f</span><span class="lbl" aria-hidden="true">Facebook</span></a>
+  <button class="fabbtn chat" aria-label="Chatbox AI" data-chat aria-controls="chatbox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bubble"/></svg><span class="lbl" aria-hidden="true">Chatbox AI</span></button>
+</div>
+<section class="chatbox" id="chatbox" role="dialog" aria-label="Chatbox AI" aria-modal="false" hidden data-qa="[[&quot;Ebook và sách nói khác nhau thế nào?&quot;, &quot;Ebook là sách đọc trên thiết bị số. Sách nói (audiobook) là nội dung sách được phát hành dưới dạng âm thanh.&quot;], [&quot;EPUB là gì?&quot;, &quot;EPUB là chuẩn định dạng mở cho sách điện tử, chữ tự dàn lại theo màn hình.&quot;], [&quot;DRM và watermark bảo vệ sách số ra sao?&quot;, &quot;DRM mã hóa và kiểm soát việc mở, sao chép nội dung. Watermark là dấu hiện hoặc ẩn gắn vào bản sách để nhận biết nguồn gốc.&quot;], [&quot;e-ISBN và DOI dùng để làm gì?&quot;, &quot;e-ISBN là mã số tiêu chuẩn quốc tế cho một ấn bản sách điện tử. DOI là mã và đường dẫn bền vững tới một tài liệu số.&quot;], [&quot;Lưu chiểu điện tử là gì?&quot;, &quot;Là thủ tục nộp tệp điện tử của xuất bản phẩm qua hệ thống lưu chiểu.&quot;]]">
+  <header><span class="av" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bubble"/></svg></span><div><b>Chatbox AI</b><small>Hỏi nhanh về xuất bản số</small></div><button class="x" type="button" aria-label="Đóng Chatbox AI" data-chat-close><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div class="log" role="log" aria-live="polite"></div>
+  <div class="sugg"></div>
+  <form class="ask" autocomplete="off"><input type="text" name="q" maxlength="200" placeholder="Nhập câu hỏi của bạn" aria-label="Câu hỏi"><button type="submit" aria-label="Gửi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button></form>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="script.js"></script>
 </body>
