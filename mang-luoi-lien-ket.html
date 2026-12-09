@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mạng lưới liên kết | Xuất bản số Việt Nam</title>
+<meta name="description" content="Mạng lưới liên kết của hệ sinh thái xuất bản số Việt Nam qua năm tiểu mục.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mạng lưới liên kết">
+<meta property="og:description" content="Mạng lưới liên kết của hệ sinh thái xuất bản số Việt Nam qua năm tiểu mục.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chuyen-muc.css">
 </head>
-<body>
+<body class="cmpage" data-cm="ml">
 <span id="top"></span>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14"/></symbol>
@@ -27,6 +32,8 @@
 <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><circle cx="12.5" cy="10" r="2.5"/><path d="M8.5 17c1-4 7-4 8 0M3 7h3M3 12h3M3 17h3"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 4 3.5 14 0 18M12 3c-3.5 4-3.5 14 0 18"/></symbol>
 <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></symbol>
@@ -37,20 +44,27 @@
 <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M7 9h7M7 12.500h7M7 16h4"/></symbol>
 <symbol id="i-ask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-1 .7-1.500 1.200-1.500 2.300M12 17v.100"/></symbol>
 <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.500"/><circle cx="5" cy="18" r="2.500"/><circle cx="19" cy="18" r="2.500"/><path d="M11 7.300L6.300 15.800M13 7.300l4.700 8.500M7.500 18h9"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M5 18l5-5 3 3 3-3 3 3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.2a4.3 4.3 0 017.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 3L7.5 21M16.5 3l-2 18M4 8.5h16.5M3.5 15.5H20"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.6 5.5 5.3 5.5 10.2a5.5 5.5 0 01-11 0c0-2.2 1.1-3.6 2.3-4.6 0 2 .9 3.2 2.2 3.4-.6-3.2.2-6 1-9z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
 </defs></svg>
-
 <header class="top">
   <div class="wrap toprow">
     <a class="brand" href="index.html#top"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="orb" fill="none" stroke="#7fff00" stroke-width="3"><circle cx="32" cy="32" r="29" stroke-dasharray="30 16"/><circle cx="61" cy="32" r="3" fill="#7fff00"/></g><path d="M30 23C25 20 20 20 15 22V43C20 41 25 42 30 45Z" fill="#fff"/><path d="M34 23C39 20 44 20 49 22V43C44 41 39 42 34 45Z" fill="#7fff00"/></svg><span><b>XUẤT BẢN SỐ VIỆT NAM</b><small>Hành trình của tri thức trong không gian số</small></span></a>
     <div class="topside">
-      <div class="social" aria-label="Mạng xã hội">
-  <button class="iconbtn" aria-label="Facebook" title="Facebook" data-soon="Đường dẫn Facebook sẽ được thêm sau"><span class="fb" aria-hidden="true">f</span></button>
-  <button class="iconbtn" aria-label="Zalo" title="Zalo" data-soon="Đường dẫn Zalo sẽ được thêm sau"><span class="word" aria-hidden="true">Zalo</span></button>
-  <button class="iconbtn" aria-label="Email" title="Email" data-soon="Địa chỉ email sẽ được thêm sau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></button>
-  <button class="iconbtn" aria-label="Sao chép đường dẫn" title="Sao chép đường dẫn" data-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div>
+      <button class="iconbtn" aria-label="Tìm kiếm" title="Tìm kiếm" data-soon="Tìm kiếm: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button class="iconbtn" aria-label="Ngôn ngữ" title="Ngôn ngữ" data-soon="Ngôn ngữ: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></button>
       <a class="about" href="about-us.html">Chúng tôi</a>
+      <a class="about cmsbtn" href="admin/index.html" title="Hệ thống quản trị nội dung (bản mô phỏng)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>CMS</a>
     </div>
   </div>
 </header>
@@ -64,90 +78,69 @@
       <a href="phap-ly.html">Pháp lý</a>
       <a href="multimedia.html">Multimedia</a>
     </nav>
-    <div class="tools">
-      <button class="iconbtn" aria-label="Tìm kiếm" title="Tìm kiếm" data-soon="Tìm kiếm: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></button>
-      <button class="iconbtn" aria-label="Ngôn ngữ" title="Ngôn ngữ" data-soon="Ngôn ngữ: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></button>
-      <button class="iconbtn" aria-label="Chế độ sáng/tối" title="Chế độ sáng/tối" data-soon="Chế độ sáng/tối: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-theme"/></svg></button>
-    </div>
   </div>
 </div>
 <main>
-<div class="band">
-  <div class="deco" aria-hidden="true"><svg viewBox="0 0 330 330" fill="none"><g class="r1"><circle cx="165" cy="165" r="150" stroke="#7fff00" stroke-width="2" stroke-dasharray="3 12"/><circle cx="165" cy="15" r="12" fill="#7fff00"/><circle cx="15" cy="165" r="8" fill="#fff"/></g><g class="r2"><circle cx="165" cy="165" r="102" stroke="#7fff00" stroke-width="3" stroke-dasharray="90 40"/><circle cx="267" cy="165" r="9" fill="#fff"/></g><circle cx="165" cy="165" r="56" fill="#21444f"/><use href="#i-book" x="133" y="133" width="64" height="64" class="ic" style="color:#7fff00;stroke-width:1.4"/></svg></div>
-  <div class="wrap"><h1>Mạng lưới liên kết</h1><div class="chips"><a href="#nxb-nen-tang">Nhà xuất bản - Nền tảng số</a><a href="#cong-nghe-ban-quyen">Xuất bản - Công nghệ &amp; Bản quyền</a><a href="#truyen-thong-cong-dong">Xuất bản - Truyền thông &amp; Cộng đồng</a><a href="#giao-duc-thu-vien">Liên kết giáo dục, Thư viện và Thị trường mở rộng</a></div></div>
-</div><section class="section anchor" id="nxb-nen-tang">
-  <div class="wrap"><h2><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cloud"/></svg></span>Nhà xuất bản - Nền tảng số</h2>
-<p class="text">Trong chuỗi liên kết cốt lõi, nhà xuất bản và đơn vị làm sách giữ vai trò thẩm định nội dung, bảo toàn chuẩn biên tập và quản trị bản quyền gốc của tác phẩm. Phía đối diện, các nền tảng phát hành số cung cấp hạ tầng e-book, sách nói cùng mô hình khai thác linh hoạt để đưa sách tiếp cận người đọc nhanh hơn. Nhiều nhà xuất bản truyền thống và đơn vị làm sách đã chủ động bắt tay với các nền tảng lớn nhằm mở rộng tệp độc giả số và đa dạng hóa nguồn thu. Tuy nhiên, bài toán chia sẻ lợi ích hài hòa cũng như bước chuyển từ bán lẻ sang bán dịch vụ vẫn đang đặt ra nhiều phép thử cho cả hai phía.</p>
-<div class="grid3">
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
+<div class="band mlband">
+  <div class="wrap"><h1>Mạng lưới liên kết</h1><p class="bandlead">Năm tiểu mục nối với nhau như các mắt xích của hệ sinh thái xuất bản số. Chọn một vòng tròn để khám phá.</p>
+  <svg class="mnet" viewBox="0 0 1000 380" role="group" aria-label="Năm tiểu mục của Mạng lưới liên kết"><path class="wire" data-k="tong-quan nxb-nen-tang" d="M110 175Q210 107 310 95"/><path class="wire" data-k="nxb-nen-tang cong-nghe-ban-quyen" d="M310 95Q405 170 500 190"/><path class="wire" data-k="cong-nghe-ban-quyen truyen-thong-cong-dong" d="M500 190Q595 114 690 95"/><path class="wire" data-k="truyen-thong-cong-dong giao-duc-thu-vien" d="M690 95Q790 163 890 175"/><a class="mnode" data-k="tong-quan" href="mang-luoi-tong-quan.html"><circle class="mhalo" cx="110" cy="175" r="60"/><circle class="mcore" cx="110" cy="175" r="46"/><use href="#i-net" x="90" y="155" width="40" height="40" class="ic"/><text y="251" text-anchor="middle"><tspan x="110" dy="0">Tổng quan và chuỗi giá trị</tspan></text></a><a class="mnode" data-k="nxb-nen-tang" href="mang-luoi-nxb-nen-tang.html"><circle class="mhalo" cx="310" cy="95" r="60"/><circle class="mcore" cx="310" cy="95" r="46"/><use href="#i-cloud" x="290" y="75" width="40" height="40" class="ic"/><text y="171" text-anchor="middle"><tspan x="310" dy="0">Nhà xuất bản – Nền tảng</tspan></text></a><a class="mnode" data-k="cong-nghe-ban-quyen" href="mang-luoi-cong-nghe-ban-quyen.html"><circle class="mhalo" cx="500" cy="190" r="60"/><circle class="mcore" cx="500" cy="190" r="46"/><use href="#i-chip" x="480" y="170" width="40" height="40" class="ic"/><text y="266" text-anchor="middle"><tspan x="500" dy="0">Công nghệ</tspan><tspan x="500" dy="1.25em">&amp; Bản quyền</tspan></text></a><a class="mnode" data-k="truyen-thong-cong-dong" href="mang-luoi-truyen-thong-cong-dong.html"><circle class="mhalo" cx="690" cy="95" r="60"/><circle class="mcore" cx="690" cy="95" r="46"/><use href="#i-users" x="670" y="75" width="40" height="40" class="ic"/><text y="171" text-anchor="middle"><tspan x="690" dy="0">Truyền thông</tspan><tspan x="690" dy="1.25em">&amp; Cộng đồng</tspan></text></a><a class="mnode" data-k="giao-duc-thu-vien" href="mang-luoi-giao-duc-thu-vien.html"><circle class="mhalo" cx="890" cy="175" r="60"/><circle class="mcore" cx="890" cy="175" r="46"/><use href="#i-book" x="870" y="155" width="40" height="40" class="ic"/><text y="251" text-anchor="middle"><tspan x="890" dy="0">Giáo dục, Thư viện</tspan><tspan x="890" dy="1.25em">&amp; Thị trường</tspan></text></a></svg></div>
 </div>
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-</div>
-  </div>
-</section><section class="section anchor" id="cong-nghe-ban-quyen">
-  <div class="wrap"><h2><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></span>Xuất bản - Công nghệ &amp; Bản quyền</h2>
-<p class="text">Công nghệ đang trở thành đòn bẩy quan trọng giúp chuẩn hóa định dạng, quản trị dữ liệu – định danh và tối ưu trải nghiệm đọc – nghe trên nhiều thiết bị. Song song với việc ứng dụng các giải pháp mới như AI vào quy trình sản xuất và phân phối, các lớp bảo vệ bản quyền số giữ vai trò then chốt để ngăn chặn sao chép, phát tán trái phép. Thực tế cho thấy khoảng cách đầu tư công nghệ giữa các đơn vị làm sách và tình trạng sách lậu vẫn là rào cản lớn của ngành. Điều này buộc các chủ thể phải chuyển từ xử lý bị động sang quản trị quyền chủ động, đồng bộ cả công nghệ lẫn dữ liệu.</p>
-<div class="grid3">
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-</div>
-  </div>
-</section><section class="section anchor" id="truyen-thong-cong-dong">
-  <div class="wrap"><h2><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg></span>Xuất bản - Truyền thông &amp; Cộng đồng</h2>
-<p class="text">Mạng xã hội, truyền thông đại chúng và cộng đồng sáng tạo – đọc trực tuyến đang góp phần định hình cách công chúng tìm kiếm và tiếp nhận sách trong môi trường số. Những làn sóng lan tỏa như #BookTok hay các chương trình đưa hoạt động giới thiệu, kết nối sách lên nền tảng số cho thấy sức bật rõ rệt của kênh truyền thông hiện đại. Sự thay đổi trong thói quen nghe – đọc và hành vi trả phí của độc giả trẻ cũng tạo ra những tín hiệu phản hồi trực tiếp cho chiến lược làm sách. Nhờ đó, câu chuyện xuất bản số không còn khép kín trong ngành mà trở thành dòng chảy tương tác sôi động cùng cộng đồng.</p>
-<div class="grid3">
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-</div>
-  </div>
-</section><section class="section anchor" id="giao-duc-thu-vien">
-  <div class="wrap"><h2><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span>Liên kết giáo dục, Thư viện và Thị trường mở rộng</h2>
-<p class="text">Không gian xuất bản số đang mở rộng mạnh mẽ sang trường học, thư viện số, tổ chức – doanh nghiệp và thị trường quốc tế để gia tăng giá trị khai thác tri thức. Việc phát triển học liệu điện tử, thư viện số dùng chung có bản quyền giúp mở rộng khả năng tiếp cận tài nguyên học tập và đọc sách cho cộng đồng. Ở chiều ngược lại, kết nối giao dịch bản quyền quốc tế và phân phối nội dung số xuyên biên giới mở ra cơ hội đưa sách Việt bước ra thế giới. Những hướng đi này cho thấy xuất bản số đang từng bước kiến tạo các thị trường mới bên cạnh kênh phát hành truyền thống.</p>
-<div class="grid3">
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-<div class="card slot">
-  <div class="pic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-image"/></svg></div>
-  <div class="body"><span class="tag">Chỗ đặt bài</span><h3>Tiêu đề bài viết</h3><p>Sapo và ảnh của bài sẽ được cập nhật.</p></div>
-</div>
-</div>
+<section class="section mlsec anchor" id="tong-quan">
+  <div class="wrap mlrow">
+    <div class="mlintro">
+      <span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-net"/></svg></span>
+      <h2>Tổng quan và chuỗi giá trị</h2>
+      <p>Bức tranh chung của hệ sinh thái xuất bản số Việt Nam: các mắt xích từ tác giả, nhà xuất bản, đơn vị phát hành đến nền tảng phân phối và người đọc, cùng chặng đường một cuốn sách số đi qua.</p>
+      <a class="btn" href="mang-luoi-tong-quan.html">Vào tiểu mục<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+    </div>
+    <div class="mlcards" data-ml="tong-quan" data-limit="3"></div>
   </div>
 </section>
+<section class="section mlsec anchor" id="nxb-nen-tang">
+  <div class="wrap mlrow">
+    <div class="mlintro">
+      <span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cloud"/></svg></span>
+      <h2>Nhà xuất bản – Nền tảng</h2>
+      <p>Nhà xuất bản giữ vai trò thẩm định nội dung và quản trị bản quyền gốc; các nền tảng phát hành số cung cấp hạ tầng ebook, sách nói để đưa sách tới người đọc nhanh hơn. Bài toán chia sẻ lợi ích vẫn là phép thử cho cả hai phía.</p>
+      <a class="btn" href="mang-luoi-nxb-nen-tang.html">Vào tiểu mục<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+    </div>
+    <div class="mlcards" data-ml="nxb-nen-tang" data-limit="3"></div>
+  </div>
+</section>
+<section class="section mlsec anchor" id="cong-nghe-ban-quyen">
+  <div class="wrap mlrow">
+    <div class="mlintro">
+      <span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chip"/></svg></span>
+      <h2>Xuất bản – Công nghệ &amp; Bản quyền</h2>
+      <p>Công nghệ giúp chuẩn hóa định dạng, quản trị dữ liệu – định danh và tối ưu trải nghiệm đọc, nghe; các lớp bảo vệ bản quyền số giữ vai trò then chốt trước tình trạng sao chép, phát tán trái phép.</p>
+      <a class="btn" href="mang-luoi-cong-nghe-ban-quyen.html">Vào tiểu mục<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+    </div>
+    <div class="mlcards" data-ml="cong-nghe-ban-quyen" data-limit="3"></div>
+  </div>
+</section>
+<section class="section mlsec anchor" id="truyen-thong-cong-dong">
+  <div class="wrap mlrow">
+    <div class="mlintro">
+      <span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg></span>
+      <h2>Xuất bản – Truyền thông &amp; Cộng đồng</h2>
+      <p>Mạng xã hội, truyền thông đại chúng và cộng đồng đọc trực tuyến đang định hình cách công chúng tìm kiếm và tiếp nhận sách; thói quen nghe – đọc của độc giả trẻ phản hồi trực tiếp cho chiến lược làm sách.</p>
+      <a class="btn" href="mang-luoi-truyen-thong-cong-dong.html">Vào tiểu mục<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+    </div>
+    <div class="mlcards" data-ml="truyen-thong-cong-dong" data-limit="3"></div>
+  </div>
+</section>
+<section class="section mlsec anchor" id="giao-duc-thu-vien">
+  <div class="wrap mlrow">
+    <div class="mlintro">
+      <span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span>
+      <h2>Liên kết Giáo dục, Thư viện &amp; Thị trường mở rộng</h2>
+      <p>Xuất bản số mở rộng sang trường học, thư viện số và thị trường quốc tế: học liệu điện tử, thư viện số dùng chung có bản quyền và phân phối nội dung xuyên biên giới.</p>
+      <a class="btn" href="mang-luoi-giao-duc-thu-vien.html">Vào tiểu mục<i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+    </div>
+    <div class="mlcards" data-ml="giao-duc-thu-vien" data-limit="3"></div>
+  </div>
+</section>
+<noscript><p class="wrap">Bật JavaScript để xem danh sách bài.</p></noscript>
 </main>
 <footer>
   <div class="wrap">
@@ -163,8 +156,8 @@
         <li><a href="about-us.html">Chúng tôi</a></li>
       </ul>
     </div>
-    <div><h2>Thông tin &amp; Liên hệ</h2><p>Thông tin liên hệ sẽ được cập nhật.</p><div class="social" aria-label="Mạng xã hội">
-  <button class="iconbtn" aria-label="Facebook" title="Facebook" data-soon="Đường dẫn Facebook sẽ được thêm sau"><span class="fb" aria-hidden="true">f</span></button>
+    <div id="lien-he"><h2>Thông tin &amp; Liên hệ</h2><p>Thông tin liên hệ sẽ được cập nhật.</p><div class="social" aria-label="Mạng xã hội">
+  <a class="iconbtn" aria-label="Facebook" title="Facebook" href="https://facebook.com" target="_blank" rel="noopener"><span class="fb" aria-hidden="true">f</span></a>
   <button class="iconbtn" aria-label="Zalo" title="Zalo" data-soon="Đường dẫn Zalo sẽ được thêm sau"><span class="word" aria-hidden="true">Zalo</span></button>
   <button class="iconbtn" aria-label="Email" title="Email" data-soon="Địa chỉ email sẽ được thêm sau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></button>
   <button class="iconbtn" aria-label="Sao chép đường dẫn" title="Sao chép đường dẫn" data-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button>
@@ -172,7 +165,22 @@
     <div class="end"><span>© 2026 Xuất bản số Việt Nam. Sản phẩm học thuật mô phỏng.</span></div>
   </div>
 </footer>
+<div class="fab" id="fab" inert aria-label="Lối tắt">
+  <button class="fabbtn up" aria-label="Về đầu trang" id="toTop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg><span class="lbl" aria-hidden="true">Về đầu trang</span></button>
+  <button class="fabbtn " aria-label="Sao chép đường dẫn" data-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><span class="lbl" aria-hidden="true">Sao chép đường dẫn</span></button>
+  <a class="fabbtn " aria-label="Mail" href="#lien-he"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl" aria-hidden="true">Mail</span></a>
+  <a class="fabbtn " aria-label="Facebook" href="https://facebook.com" target="_blank" rel="noopener"><span class="f" aria-hidden="true">f</span><span class="lbl" aria-hidden="true">Facebook</span></a>
+  <button class="fabbtn chat" aria-label="Chatbox AI" data-chat aria-controls="chatbox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bubble"/></svg><span class="lbl" aria-hidden="true">Chatbox AI</span></button>
+</div>
+<section class="chatbox" id="chatbox" role="dialog" aria-label="Chatbox AI" aria-modal="false" hidden data-qa="[[&quot;Ebook và sách nói khác nhau thế nào?&quot;, &quot;Ebook là sách đọc trên thiết bị số. Sách nói (audiobook) là nội dung sách được phát hành dưới dạng âm thanh.&quot;], [&quot;EPUB là gì?&quot;, &quot;EPUB là chuẩn định dạng mở cho sách điện tử, chữ tự dàn lại theo màn hình.&quot;], [&quot;DRM và watermark bảo vệ sách số ra sao?&quot;, &quot;DRM mã hóa và kiểm soát việc mở, sao chép nội dung. Watermark là dấu hiện hoặc ẩn gắn vào bản sách để nhận biết nguồn gốc.&quot;], [&quot;e-ISBN và DOI dùng để làm gì?&quot;, &quot;e-ISBN là mã số tiêu chuẩn quốc tế cho một ấn bản sách điện tử. DOI là mã và đường dẫn bền vững tới một tài liệu số.&quot;], [&quot;Lưu chiểu điện tử là gì?&quot;, &quot;Là thủ tục nộp tệp điện tử của xuất bản phẩm qua hệ thống lưu chiểu.&quot;]]">
+  <header><span class="av" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bubble"/></svg></span><div><b>Chatbox AI</b><small>Hỏi nhanh về xuất bản số</small></div><button class="x" type="button" aria-label="Đóng Chatbox AI" data-chat-close><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <div class="log" role="log" aria-live="polite"></div>
+  <div class="sugg"></div>
+  <form class="ask" autocomplete="off"><input type="text" name="q" maxlength="200" placeholder="Nhập câu hỏi của bạn" aria-label="Câu hỏi"><button type="submit" aria-label="Gửi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button></form>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="bai-viet.js"></script>
 <script src="script.js"></script>
+<script src="chuyen-muc.js"></script>
 </body>
 </html>
