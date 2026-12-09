@@ -50,15 +50,17 @@
     };
     const setPaused = p => {
       paused = p;
-      playBtn.setAttribute('aria-pressed', String(!p));
-      playBtn.setAttribute('aria-label', p ? 'Tiếp tục tự chuyển' : 'Tạm dừng tự chuyển');
-      one('use', playBtn).setAttribute('href', p ? '#i-play' : '#i-pause');
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', String(!p));
+        playBtn.setAttribute('aria-label', p ? 'Tiếp tục tự chuyển' : 'Tạm dừng tự chuyển');
+        one('use', playBtn).setAttribute('href', p ? '#i-play' : '#i-pause');
+      }
       plan();
     };
 
     one('[data-prev]', tour).addEventListener('click', () => go(now - 1));
     one('[data-next]', tour).addEventListener('click', () => go(now + 1));
-    playBtn.addEventListener('click', () => setPaused(!paused));
+    if (playBtn) playBtn.addEventListener('click', () => setPaused(!paused));
     cards.forEach((c, j) => c.addEventListener('click', () => go(j)));
     tour.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(now - 1); }
@@ -106,6 +108,39 @@
     document.addEventListener('visibilitychange', plan);
     setPaused(paused);
     mark(0);
+  }
+
+  /* 2b. (Yêu cầu 9/12) Sơ đồ "Giới thiệu chung": các mắt xích tự sáng xanh lần lượt theo chiều kim đồng hồ
+     (Tác giả → Nhà xuất bản → Công nghệ → Nền tảng → Bạn đọc → Thư viện), hết một vòng thì cả mạng lưới cùng sáng
+     rồi lặp lại; rê chuột / chạm vào mắt xích nào thì mắt xích đó sáng. Chỉ chạy khi sơ đồ đang trên màn hình. */
+  const net = one('.ab-net');
+  if (net) {
+    const nodes = all('.ab-node', net), spokes = all('.ab-spoke.lit', net);
+    net.classList.add('auto');
+    let k = -1, timer = 0, hold = false, seen = false;
+    const light = i => {
+      nodes.forEach((n, j) => n.classList.toggle('on', i === 'all' || j === i));
+      spokes.forEach((sp, j) => sp.classList.toggle('on', i === 'all' || j === i));
+      net.classList.toggle('full', i === 'all');
+    };
+    const tick = () => {
+      clearTimeout(timer);
+      if (hold || !seen || document.hidden) return;
+      k += 1;
+      if (k >= nodes.length) { light('all'); k = -1; timer = setTimeout(tick, 2400); return; }
+      light(k);
+      timer = setTimeout(tick, 1700);
+    };
+    nodes.forEach((n, j) => {
+      const on = () => { hold = true; clearTimeout(timer); light(j); };
+      const off = () => { hold = false; k = j; clearTimeout(timer); timer = setTimeout(tick, 1400); };
+      n.addEventListener('pointerenter', on); n.addEventListener('pointerleave', off);
+      n.addEventListener('click', () => { on(); clearTimeout(timer); hold = false; k = j; timer = setTimeout(tick, 2600); });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) tick(); else clearTimeout(timer); }, { threshold: 0.3 }).observe(net);
+    } else { seen = true; tick(); }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   }
 
   /* 3. Nguyên tắc biên tập: chọn thẻ bên trái để đổi nội dung bên phải */
@@ -182,7 +217,9 @@
         show('Cảm ơn bạn! Lời nhắn đã đến ban biên tập. Chúng tôi sẽ phản hồi trong vòng 3 ngày làm việc.', 'ok');
         say('Đã gửi lời nhắn đến ban biên tập');
       } catch (err) {
-        show('Chưa gửi được lời nhắn. Bạn kiểm tra kết nối mạng rồi thử lại sau ít phút nhé.', 'err');
+        if (/activat/i.test(String(err && err.message)))   /* FormSubmit: hộp thư nhận chưa bấm kích hoạt */
+          show('Hộp thư nhận lời nhắn của ban biên tập đang chờ kích hoạt. Bạn vui lòng gửi lại sau, hoặc viết trực tiếp tới xuatbansovietnam@gmail.com.', 'err');
+        else show('Chưa gửi được lời nhắn. Bạn kiểm tra kết nối mạng rồi thử lại sau ít phút nhé.', 'err');
         console.warn('Gửi biểu mẫu chưa thành công:', err);
       } finally {
         btn.disabled = false; label.textContent = 'Gửi lời nhắn';

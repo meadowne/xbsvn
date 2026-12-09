@@ -41,6 +41,7 @@
 <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.500"/><circle cx="5" cy="18" r="2.500"/><circle cx="19" cy="18" r="2.500"/><path d="M11 7.300L6.300 15.800M13 7.300l4.700 8.500M7.500 18h9"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M5 18l5-5 3 3 3-3 3 3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
 </defs></svg>
 <div id="intro" role="dialog" aria-label="Hoạt cảnh mở đầu">
   <div class="stagebox"><svg class="stage" viewBox="0 0 520 320" aria-hidden="true">
@@ -59,6 +60,7 @@
 <noscript><style>#intro{display:none}</style></noscript>
 <script>(function(){var el=document.getElementById('intro'),seen=false;try{seen=sessionStorage.getItem('xbs-intro')==='1'}catch(e){}
 if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)el.classList.add('gone')})();</script>
+<div class="edunote" role="note"><div class="wrap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c1.5 1.4 3.4 2.1 5.5 2.1s4-.7 5.5-2.1V11M21.5 9v5"/></svg><span>Website được xây dựng phục vụ mục đích học tập và thực hành môn học của sinh viên tại Khoa Xuất bản, Học viện Báo chí và Tuyên truyền.</span></div></div>
 <header class="top">
   <div class="wrap toprow">
     <a class="brand" href="index.html#top"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="orb" fill="none" stroke="#7fff00" stroke-width="3"><circle cx="32" cy="32" r="29" stroke-dasharray="30 16"/><circle cx="61" cy="32" r="3" fill="#7fff00"/></g><path d="M30 23C25 20 20 20 15 22V43C20 41 25 42 30 45Z" fill="#fff"/><path d="M34 23C39 20 44 20 49 22V43C44 41 39 42 34 45Z" fill="#7fff00"/></svg><span><b>XUẤT BẢN SỐ VIỆT NAM</b><small>Hành trình của tri thức trong không gian số</small></span></a>
@@ -162,12 +164,12 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
   <div class="pic"><img src="assets/tin-tuc/mach-nguon-cua-cong-nghiep-van-hoa-viet-1.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
   <div class="body"><span class="tag">Tin tức</span><h3>Mạch nguồn của công nghiệp văn hóa Việt</h3><p>Đặt trong bức tranh lớn của công nghiệp văn hóa, xuất bản đóng vai trò là đầu vào về nội dung, là “kho ý tưởng” cho nhiều lĩnh vực.</p><p class="src">Thúy Hạnh, Đức An · 24/11/2026</p></div>
 </a>
-      <div class="side"><a class="card" href="vtv-dua-hoat-dong-quang-ba-va-ban-sach-len-nen-tang-so.html">
-  <div class="pic"><img src="assets/mang-luoi-lien-ket/vtv-dua-hoat-dong-quang-ba-va-ban-sach-len-nen-t-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-  <div class="body"><span class="tag">Mạng lưới liên kết</span><h3>VTV đưa hoạt động quảng bá và bán sách lên nền tảng số</h3><p class="src">Lan Phương · 27/12/2026</p></div>
-</a><a class="card" href="nguoi-lam-sach-nhin-nhan-the-nao-ve-tuong-lai-lien-ket-xuat-ban-so.html">
-  <div class="pic"><img src="assets/tieu-diem-goc-nhin/nguoi-lam-sach-nhin-nhan-the-nao-ve-tuong-lai-li-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-  <div class="body"><span class="tag">Tiêu điểm &amp; Góc nhìn</span><h3>Người làm sách nhìn nhận thế nào về tương lai liên kết xuất bản số?</h3><p class="src">Quỳnh Thảo · 16/12/2026</p></div>
+      <div class="side"><a class="card" href="thuong-mai-dien-tu-nha-xuat-ban-hien-trang-va-giai-phap.html">
+  <div class="pic"><img src="assets/mang-luoi-lien-ket/thuong-mai-dien-tu-nha-xuat-ban-hien-trang-va-gi-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+  <div class="body"><span class="tag">Mạng lưới liên kết</span><h3>Thương mại điện tử nhà xuất bản - Hiện trạng và giải pháp</h3><p class="src">Nhi Hà · 30/12/2026</p></div>
+</a><a class="card" href="sach-noi-xu-huong-tat-yeu-trong-boi-canh-chuyen-doi-so.html">
+  <div class="pic"><img src="assets/tieu-diem-goc-nhin/sach-noi-xu-huong-tat-yeu-trong-boi-canh-chuyen-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+  <div class="body"><span class="tag">Tiêu điểm &amp; Góc nhìn</span><h3>Sách nói - Xu hướng tất yếu trong bối cảnh chuyển đổi số</h3><p class="src">Nguyễn Hà · 17/12/2026</p></div>
 </a><a class="card" href="luat-xuat-ban-sua-doi-mo-duong-cho-sach-dien-tu.html">
   <div class="pic"><img src="assets/phap-ly/luat-xuat-ban-sua-doi-mo-duong-cho-sach-dien-tu-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
   <div class="body"><span class="tag">Pháp lý</span><h3>Luật Xuất bản sửa đổi mở đường cho sách điện tử</h3><p class="src">Kim Anh · 05/12/2026</p></div>
@@ -176,12 +178,12 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
     <div class="strip"><a class="card" href="xuat-ban-dien-tu-trong-nam-dau-trien-khai-chi-thi-04-ct-tw-nhung-hoat.html">
   <div class="pic"><img src="assets/tin-tuc/xuat-ban-dien-tu-trong-nam-dau-trien-khai-chi-th-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
   <div class="body"><span class="tag">Tin tức</span><h3>Xuất bản điện tử trong năm đầu triển khai Chỉ thị 04-CT/TW: Những hoạt động đáng chú ý</h3><p>Năm 2026 đánh dấu bước chuyển mới trong định hướng phát triển ngành xuất bản khi Ban Bí thư ban hành Chỉ thị số…</p><p class="src">Ngọc An · 09/12/2026</p></div>
-</a><a class="card" href="lien-ket-du-lieu-doc-gia-vi-sao-he-sinh-thai-xuat-ban-so-chua-khai.html">
-  <div class="pic"><img src="assets/mang-luoi-lien-ket/lien-ket-du-lieu-doc-gia-vi-sao-he-sinh-thai-xua-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-  <div class="body"><span class="tag">Mạng lưới liên kết</span><h3>Liên kết dữ liệu độc giả - Vì sao hệ sinh thái xuất bản số chưa khai thác hết tiềm năng?</h3><p>Sự phát triển của sách điện tử và sách nói đang tạo ra lượng dữ liệu ngày càng lớn về hành vi, sở thích và nhu cầu đọc…</p><p class="src">Lan Phương · 17/12/2026</p></div>
-</a><a class="card" href="phong-van-ts-nguyen-manh-hung-chu-tich-hdqt-thai-ha-books-lien-ket-de.html">
-  <div class="pic"><img src="assets/tieu-diem-goc-nhin/phong-van-ts-nguyen-manh-hung-chu-tich-hdqt-thai-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-  <div class="body"><span class="tag">Tiêu điểm &amp; Góc nhìn</span><h3>Phỏng vấn TS. Nguyễn Mạnh Hùng - Chủ tịch HĐQT Thái Hà Books: Liên kết để phát triển hệ sinh thái xuất bản số</h3><p>Chuyển đổi số ngành xuất bản không thể là hành trình riêng lẻ của từng nhà xuất bản, mà đòi hỏi sự phối hợp chặt chẽ…</p><p class="src">Thúy Bùi · 15/12/2026</p></div>
+</a><a class="card" href="vtv-dua-hoat-dong-quang-ba-va-ban-sach-len-nen-tang-so.html">
+  <div class="pic"><img src="assets/mang-luoi-lien-ket/vtv-dua-hoat-dong-quang-ba-va-ban-sach-len-nen-t-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+  <div class="body"><span class="tag">Mạng lưới liên kết</span><h3>VTV đưa hoạt động quảng bá và bán sách lên nền tảng số</h3><p>Cục Xuất bản và Thư viện hợp tác với VTV lan tỏa văn hóa đọc, đưa tri thức đến gần hơn với công chúng trên môi trường…</p><p class="src">Lan Phương · 27/12/2026</p></div>
+</a><a class="card" href="nguoi-lam-sach-nhin-nhan-the-nao-ve-tuong-lai-lien-ket-xuat-ban-so.html">
+  <div class="pic"><img src="assets/tieu-diem-goc-nhin/nguoi-lam-sach-nhin-nhan-the-nao-ve-tuong-lai-li-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+  <div class="body"><span class="tag">Tiêu điểm &amp; Góc nhìn</span><h3>Người làm sách nhìn nhận thế nào về tương lai liên kết xuất bản số?</h3><p>Trước sự thay đổi của thị trường và thói quen tiếp nhận nội dung trên nền tảng số, ngành xuất bản đứng trước yêu cầu…</p><p class="src">Quỳnh Thảo · 16/12/2026</p></div>
 </a><a class="card" href="hoan-thien-quy-dinh-luu-chieu-siet-quan-ly-xuat-ban-pham-dien-tu.html">
   <div class="pic"><img src="assets/phap-ly/hoan-thien-quy-dinh-luu-chieu-siet-quan-ly-xuat-1-nho.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
   <div class="body"><span class="tag">Pháp lý</span><h3>Hoàn thiện quy định lưu chiểu, siết quản lý xuất bản phẩm điện tử</h3><p>Các đại biểu Quốc hội đề nghị hoàn thiện quy định về lưu chiểu, phát hành xuất bản phẩm điện tử, đồng thời tăng trách…</p><p class="src">Hà An · 03/12/2026</p></div>
@@ -225,14 +227,13 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
   </div>
 </section>
 
-<section class="block mist links" id="lien-ket-don-vi" aria-labelledby="lk-title">
+<section class="block mist links" id="lien-ket-don-vi" aria-label="Liên kết đơn vị">
   <div class="wrap">
-    <div class="head"><h2 id="lk-title">Liên kết</h2><p>Cơ quan quản lý nhà nước và hiệp hội nghề nghiệp trong lĩnh vực xuất bản, bản quyền và sở hữu trí tuệ.</p></div>
     <div class="lkgrid">
-<a class="lk" href="https://ppdvn.gov.vn/" target="_blank" rel="noopener"><span class="lkimg" style="--src:url(assets/trang-chu/lien-ket-cuc-xuat-ban.webp)"><img src="assets/trang-chu/lien-ket-cuc-xuat-ban.webp" alt="" width="1200" height="242" loading="lazy" decoding="async"></span><span class="lkcap"><span><b>Cục Xuất bản, In và Phát hành</b> <small>Bộ Văn hóa, Thể thao và Du lịch · ppdvn.gov.vn</small></span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></span><span class="sr"> (mở trang của đơn vị trong tab mới)</span></a>
-<a class="lk" href="https://cov.gov.vn/" target="_blank" rel="noopener"><span class="lkimg" style="--src:url(assets/trang-chu/lien-ket-cuc-ban-quyen.webp)"><img src="assets/trang-chu/lien-ket-cuc-ban-quyen.webp" alt="" width="1200" height="480" loading="lazy" decoding="async"></span><span class="lkcap"><span><b>Cục Công nghiệp Văn hóa và Bản quyền tác giả</b> <small>Bộ Văn hóa, Thể thao và Du lịch · cov.gov.vn</small></span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></span><span class="sr"> (mở trang của đơn vị trong tab mới)</span></a>
-<a class="lk" href="https://www.ipvietnam.gov.vn/" target="_blank" rel="noopener"><span class="lkimg" style="--src:url(assets/trang-chu/lien-ket-cuc-so-huu-tri-tue.webp)"><img src="assets/trang-chu/lien-ket-cuc-so-huu-tri-tue.webp" alt="" width="1200" height="600" loading="lazy" decoding="async"></span><span class="lkcap"><span><b>Cục Sở hữu trí tuệ</b> <small>Bộ Khoa học và Công nghệ · ipvietnam.gov.vn</small></span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></span><span class="sr"> (mở trang của đơn vị trong tab mới)</span></a>
-<a class="lk" href="https://hoixuatbanvn.wordpress.com/" target="_blank" rel="noopener"><span class="lkimg" style="--src:url(assets/trang-chu/lien-ket-hoi-xuat-ban.webp)"><img src="assets/trang-chu/lien-ket-hoi-xuat-ban.webp" alt="" width="1200" height="400" loading="lazy" decoding="async"></span><span class="lkcap"><span><b>Hội Xuất bản Việt Nam</b> <small>Hiệp hội nghề nghiệp · hoixuatbanvn.wordpress.com</small></span><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></i></span><span class="sr"> (mở trang của đơn vị trong tab mới)</span></a>
+<a class="lk" href="https://ppdvn.gov.vn/" target="_blank" rel="noopener" title="Cục Xuất bản, In và Phát hành"><span class="lkimg" style="--src:url(assets/trang-chu/lien-ket-cuc-xuat-ban.webp)"><img src="assets/trang-chu/lien-ket-cuc-xuat-ban.webp" alt="Cục Xuất bản, In và Phát hành" width="1200" height="242" loading="lazy" decoding="async"></span><span class="sr"> (mở trang của đơn vị trong tab mới)</span></a>
+<a class="lk" href="https://cov.gov.vn/" target="_blank" rel="noopener" title="Cục Công nghiệp Văn hóa và Bản quyền tác giả"><span class="lkimg" style="--src:url(assets/trang-chu/lien-ket-cuc-ban-quyen.webp)"><img src="assets/trang-chu/lien-ket-cuc-ban-quyen.webp" alt="Cục Công nghiệp Văn hóa và Bản quyền tác giả" width="1200" height="480" loading="lazy" decoding="async"></span><span class="sr"> (mở trang của đơn vị trong tab mới)</span></a>
+<a class="lk" href="https://www.ipvietnam.gov.vn/" target="_blank" rel="noopener" title="Cục Sở hữu trí tuệ"><span class="lkimg" style="--src:url(assets/trang-chu/lien-ket-cuc-so-huu-tri-tue.webp)"><img src="assets/trang-chu/lien-ket-cuc-so-huu-tri-tue.webp" alt="Cục Sở hữu trí tuệ" width="1200" height="600" loading="lazy" decoding="async"></span><span class="sr"> (mở trang của đơn vị trong tab mới)</span></a>
+<a class="lk" href="https://hoixuatbanvn.wordpress.com/" target="_blank" rel="noopener" title="Hội Xuất bản Việt Nam"><span class="lkimg" style="--src:url(assets/trang-chu/lien-ket-hoi-xuat-ban.webp)"><img src="assets/trang-chu/lien-ket-hoi-xuat-ban.webp" alt="Hội Xuất bản Việt Nam" width="1200" height="400" loading="lazy" decoding="async"></span><span class="sr"> (mở trang của đơn vị trong tab mới)</span></a>
     </div>
   </div>
 </section>
@@ -275,9 +276,9 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
     <div class="head"><h2>Tra cứu nhanh</h2></div>
     <div class="panel">
 <a href="mang-luoi-lien-ket.html"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-net"/></svg></span><span>Mạng lưới liên kết</span></a>
-<a href="phap-ly.html#thuat-ngu"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg></span><span>Thuật ngữ &amp; Định danh</span></a>
+<a href="mang-luoi-cong-nghe-ban-quyen.html#thuat-ngu"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg></span><span>Thuật ngữ &amp; Định danh</span></a>
 <a href="tin-tuc.html#thoi-su"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-news"/></svg></span><span>Tin tức &amp; Thời sự</span></a>
-<a href="phap-ly.html#van-ban"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scale"/></svg></span><span>Văn bản &amp; Luật mới</span></a>
+<a href="phap-ly.html#van-ban"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scale"/></svg></span><span>Văn bản và quy định</span></a>
 <a href="multimedia.html#video"><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg></span><span>Video &amp; Phóng sự</span></a>
 <a href="#chatbox" data-chat><span class="dotic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ask"/></svg></span><span>Hỏi - Đáp nhanh</span></a>
     </div>
@@ -298,20 +299,14 @@ if(seen||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches)e
         <li><a href="about-us.html">Chúng tôi</a></li>
       </ul>
     </div>
-    <div id="lien-he"><h2>Thông tin &amp; Liên hệ</h2><p>Thông tin liên hệ sẽ được cập nhật.</p><div class="social" aria-label="Mạng xã hội">
-  <a class="iconbtn" aria-label="Facebook" title="Facebook" href="https://facebook.com" target="_blank" rel="noopener"><span class="fb" aria-hidden="true">f</span></a>
-  <button class="iconbtn" aria-label="Zalo" title="Zalo" data-soon="Đường dẫn Zalo sẽ được thêm sau"><span class="word" aria-hidden="true">Zalo</span></button>
-  <button class="iconbtn" aria-label="Email" title="Email" data-soon="Địa chỉ email sẽ được thêm sau"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></button>
-  <button class="iconbtn" aria-label="Sao chép đường dẫn" title="Sao chép đường dẫn" data-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button>
-</div></div>
-    <div class="end"><span>© 2026 Xuất bản số Việt Nam. Sản phẩm học thuật mô phỏng.</span><button id="replay">Xem lại hoạt cảnh mở đầu</button></div>
+    <div id="lien-he"><h2>Thông tin &amp; Liên hệ</h2><ul class="fcontact"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:xuatbansovietnam@gmail.com">xuatbansovietnam@gmail.com</a></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.8l1.5 4.2-2 1.4a11 11 0 0 0 6 6l1.4-2 4.2 1.5v2.8a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg><a href="tel:+842437540000">(024) 3754 0000</a></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span>36 Xuân Thuỷ, Cầu Giấy, Hà Nội</span></li></ul><div class="social" aria-label="Liên hệ nhanh"><a class="iconbtn" aria-label="Gửi email" title="Gửi email" href="mailto:xuatbansovietnam@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></a><button class="iconbtn" aria-label="Sao chép đường dẫn" title="Sao chép đường dẫn" data-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></button></div></div>
+    <div class="end"><span class="fnote"><span>© 2026 Xuất bản số Việt Nam · Cơ quan chủ quản: <b>Bộ Văn hóa, Thể thao và Du lịch</b></span><span>Website được xây dựng phục vụ mục đích học tập và thực hành môn học của sinh viên tại Khoa Xuất bản, Học viện Báo chí và Tuyên truyền.</span></span><button id="replay">Xem lại hoạt cảnh mở đầu</button></div>
   </div>
 </footer>
 <div class="fab" id="fab" inert aria-label="Lối tắt">
   <button class="fabbtn up" aria-label="Về đầu trang" id="toTop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg><span class="lbl" aria-hidden="true">Về đầu trang</span></button>
   <button class="fabbtn " aria-label="Sao chép đường dẫn" data-copy><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg><span class="lbl" aria-hidden="true">Sao chép đường dẫn</span></button>
   <a class="fabbtn " aria-label="Mail" href="#lien-he"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl" aria-hidden="true">Mail</span></a>
-  <a class="fabbtn " aria-label="Facebook" href="https://facebook.com" target="_blank" rel="noopener"><span class="f" aria-hidden="true">f</span><span class="lbl" aria-hidden="true">Facebook</span></a>
   <button class="fabbtn chat" aria-label="Chatbox AI" data-chat aria-controls="chatbox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bubble"/></svg><span class="lbl" aria-hidden="true">Chatbox AI</span></button>
 </div>
 <section class="chatbox" id="chatbox" role="dialog" aria-label="Chatbox AI" aria-modal="false" hidden data-qa="[[&quot;Ebook và sách nói khác nhau thế nào?&quot;, &quot;Ebook là sách đọc trên thiết bị số. Sách nói (audiobook) là nội dung sách được phát hành dưới dạng âm thanh.&quot;], [&quot;EPUB là gì?&quot;, &quot;EPUB là chuẩn định dạng mở cho sách điện tử, chữ tự dàn lại theo màn hình.&quot;], [&quot;DRM và watermark bảo vệ sách số ra sao?&quot;, &quot;DRM mã hóa và kiểm soát việc mở, sao chép nội dung. Watermark là dấu hiện hoặc ẩn gắn vào bản sách để nhận biết nguồn gốc.&quot;], [&quot;e-ISBN và DOI dùng để làm gì?&quot;, &quot;e-ISBN là mã số tiêu chuẩn quốc tế cho một ấn bản sách điện tử. DOI là mã và đường dẫn bền vững tới một tài liệu số.&quot;], [&quot;Lưu chiểu điện tử là gì?&quot;, &quot;Là thủ tục nộp tệp điện tử của xuất bản phẩm qua hệ thống lưu chiểu.&quot;]]">

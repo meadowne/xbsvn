@@ -162,10 +162,7 @@
       const draw = () => {
         const how = sel.value;
         const s = items.slice().sort(how === 'old' ? (a, b) => newest(b, a) : how === 'az' ? (a, b) => a.title.localeCompare(b.title, 'vi') : newest);
-        grid.replaceChildren();
-        const intro = el('div', 'tdorb'); intro.setAttribute('aria-hidden', 'true');
-        const o = el('span', 'orb'); o.appendChild(ic('book')); intro.append(o, el('b', '', `${items.length} bài`));
-        grid.appendChild(intro);
+        grid.replaceChildren();   /* yêu cầu 9/12: bỏ ô đếm số bài, chỉ để bài của tiểu mục */
         s.forEach(a => grid.appendChild(tdCard(a)));
       };
       sel.addEventListener('change', draw); draw();
@@ -193,6 +190,30 @@
       c.append(p, t); gc.appendChild(c);
     });
     globe($('[data-globe]'));
+
+    /* Đề xuất (yêu cầu 9/12, ảnh mẫu image17): thẻ tối có ảnh, nhãn chuyên mục, nút trước/sau – bài của các chuyên mục khác.
+       Lấy bài có ảnh thật, xen kẽ các chuyên mục (Tin tức, Mạng lưới, Pháp lý), mới nhất trước. */
+    const dx = $('[data-dx-list]');
+    if (dx) {
+      const real = a => a.img && !a.img.includes('anh-tam');
+      const pools = ['tt', 'ml', 'pl'].map(c => inCm(c).filter(real).sort(newest));
+      const pick = [];
+      for (let i = 0; pick.length < 12 && i < 20; i++) pools.forEach(p => { if (p[i] && pick.length < 12) pick.push(p[i]); });
+      pick.forEach(a => {
+        const c = el('a', 'dxcard'); c.href = a.file;
+        const p = el('span', 'dxpic'); p.appendChild(img(a.img, '', 320, 200));
+        const t = el('span', 'dxtext'); t.append(el('span', 'dxtag', a.cm), el('b', '', a.title));
+        const go = el('span', 'dxgo'); go.appendChild(ic('arrow'));
+        c.append(p, t, go); dx.appendChild(c);
+      });
+      const step = d => dx.scrollBy({ left: d * Math.max(260, dx.clientWidth * .8), behavior: calm ? 'auto' : 'smooth' });
+      $$('[data-dx]').forEach(b => b.addEventListener('click', () => step(+b.dataset.dx)));
+      const upd = () => {
+        const [prev, next] = $$('[data-dx]');
+        prev.disabled = dx.scrollLeft < 8; next.disabled = dx.scrollLeft + dx.clientWidth > dx.scrollWidth - 8;
+      };
+      dx.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    }
   }
 
   /* quả cầu mạng lưới tương tác (kéo để xoay, rê chuột để làm sáng nút) */
@@ -307,8 +328,6 @@
         const th = el('span', 'plth'); th.appendChild(img(a.img, '', 320, 200));
         r.append(d, t, th); box.appendChild(r);
       });
-      const n = feat.filter(a => a.subKey === box.dataset.pl).length;
-      if (n) box.appendChild(el('p', 'plnote', `${n} bài mới nhất của tiểu mục này đang ở mục Bài viết nổi bật phía trên.`));
     });
   }
 
@@ -329,8 +348,6 @@
     /* trang chính: 3 bài mới nhất mỗi tiểu mục */
     $$('[data-ml][data-limit]').forEach(box => {
       ofSub(box.dataset.ml).slice(0, +box.dataset.limit).forEach(a => box.appendChild(card(a, { cls: 'mlcard', tag: a.tags[0] })));
-      const n = ofSub(box.dataset.ml).length, more = el('p', 'mlcount', `${n} bài trong tiểu mục`);
-      box.appendChild(more);
     });
 
     const styles = {
@@ -402,9 +419,17 @@
     /* bài có video nổi bật (Công nghệ & Bản quyền) */
     const vf = $('[data-ml-video]');
     if (vf) {
-      const s = ofSub(vf.dataset.mlVideo), a = s.find(x => x.video) || featureOf(vf.dataset.mlVideo);
+      const s = ofSub(vf.dataset.mlVideo), a = DATA.find(x => x.id === vf.dataset.vidId) || s.find(x => x.video) || featureOf(vf.dataset.mlVideo);
       const c = el('a', 'wwbig'); c.href = a.file;
-      const p = el('div', 'wwpic'); p.appendChild(img(a.cover, '', 1280, 800));
+      const p = el('div', 'wwpic');
+      if (vf.dataset.vidSrc) {   /* yêu cầu 9/12: cho chạy video của bài nổi bật (đoạn trích, tắt tiếng, lặp lại) */
+        const v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = !calm; v.preload = 'metadata';
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Đoạn trích video: ' + a.title);
+        v.poster = vf.dataset.vidPoster; v.src = vf.dataset.vidSrc; v.width = 960; v.height = 540;
+        p.appendChild(v); p.classList.add('live');
+        const lb = el('span', 'wwlive'); lb.append(el('i'), document.createTextNode('Đoạn trích phóng sự')); p.appendChild(lb);
+        if ('IntersectionObserver' in window && !calm) new IntersectionObserver(es => es.forEach(en => (en.isIntersecting ? v.play().catch(() => {}) : v.pause())), { threshold: .25 }).observe(v);
+      } else p.appendChild(img(a.cover, '', 1280, 800));
       const play = el('span', 'wwplay'); play.appendChild(ic('play')); p.appendChild(play);
       const t = el('div', 'wwtext'); t.append(el('span', 'tag', a.video ? 'Phóng sự video' : 'Nổi bật'), el('h2', '', a.title), el('p', '', a.sapo), el('span', 'btn', 'Xem bài'));
       $('.btn', t).appendChild(el('i')).appendChild(ic('arrow'));
@@ -431,14 +456,14 @@
     const cur = all.find(t => tagSlug(t) === want);
     const cloud = $('[data-tag-cloud]');
     all.forEach(t => {
-      const a = tagLink(t, 'htag'); a.append(el('small', '', String(count[t])));
+      const a = tagLink(t, 'htag');
       if (t === cur) a.setAttribute('aria-current', 'true');
       cloud.appendChild(a);
     });
     const list = $('[data-tag-list]'), title = $('[data-tag-title]');
     const items = (cur ? DATA.filter(a => a.tags.includes(cur)) : DATA.slice()).sort(newest);
     if (cur) {
-      title.textContent = `#${cur} · ${items.length} bài`;
+      title.textContent = `#${cur}`;
       document.title = `#${cur} | Xuất bản số Việt Nam`;
       $('.band h1').textContent = '#' + cur;
     } else title.textContent = want ? 'Không tìm thấy hashtag này. Chọn một hashtag bên dưới.' : 'Tất cả hashtag · bài mới nhất';

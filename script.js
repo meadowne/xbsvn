@@ -132,10 +132,11 @@ $$('.reel').forEach(reel => {
   });
 });
 
-/* Chatbox (yêu cầu 8/12): trả lời được cả những câu ngoài 5 câu soạn sẵn bằng cách tra ngay trong nội dung đã đăng
-   trên web: bộ hỏi–đáp soạn sẵn, thuật ngữ của trang Pháp lý (window.XBS_TERMS), 65 bài (tiêu đề, hashtag, sapo trong
-   window.XBS_ARTICLES), các chuyên mục và trang Chúng tôi. Không gọi dịch vụ AI bên ngoài (web tĩnh, không có máy chủ):
-   mọi câu trả lời lấy từ chữ đã có trên web và kèm đường dẫn để đọc tiếp. */
+/* Chatbox AI (yêu cầu 9/12): hỏi gì cũng trả lời như AI thật. Câu hỏi gửi tới hàm máy chủ /api/chat (SITE/api/chat.js,
+   chạy trên Vercel): hàm tìm đoạn liên quan trong các bài của web rồi hỏi mô hình AI của Groq, trả lời kèm bài liên quan.
+   Khi hàm chưa có khóa GROQ_API_KEY, hết lượt miễn phí, mất mạng hoặc đang xem bản chạy trên máy (không có /api) thì
+   chatbox tự quay về CHẾ ĐỘ TRA CỨU của đợt 8/12: tra ngay trong nội dung đã đăng – bộ hỏi–đáp soạn sẵn, thuật ngữ
+   (window.XBS_TERMS), các bài (window.XBS_ARTICLES), các chuyên mục và trang Chúng tôi – kèm đường dẫn để đọc tiếp. */
 const chat = $('#chatbox');
 if (chat) {
   const qa = JSON.parse(chat.dataset.qa), log = $('.log', chat), sugg = $('.sugg', chat), input = $('input', chat);
@@ -217,10 +218,10 @@ if (chat) {
     if (/\b(cam on|thank|thanks|tks)\b/.test(q))
       return { text: 'Không có gì! Bạn cần tìm thêm chủ đề nào cứ hỏi mình nhé.' };
     if (/(ban la ai|ban lam duoc gi|ban biet gi|chatbot|chat bot|ban la gi)/.test(q))
-      return { text: ['Mình là trợ lý tra cứu của chuyên trang Xuất bản số Việt Nam.', 'Mình trả lời dựa trên nội dung đã đăng trên web: thuật ngữ, 65 bài viết, các chuyên mục và thông tin của ban biên tập, kèm đường dẫn để bạn đọc tiếp.'] };
+      return { text: ['Mình là trợ lý của chuyên trang Xuất bản số Việt Nam.', `Mình trả lời dựa trên nội dung đã đăng trên web: thuật ngữ, ${ARTS.length} bài viết, các chuyên mục và thông tin của ban biên tập, kèm đường dẫn để bạn đọc tiếp.`] };
     /* liên hệ, góp ý */
     if (/(lien he|email|e mail|fanpage|facebook|zalo|gop y|dinh chinh|hop tac|so dien thoai|hotline|gui tu lieu)/.test(q))
-      return { text: 'Bạn có thể gửi góp ý bài viết, đề nghị đính chính, chia sẻ tư liệu hoặc đề xuất hợp tác qua mẫu liên hệ ở trang Chúng tôi.', links: [{ href: 'about-us.html#lien-he', title: 'Liên hệ ban biên tập', meta: 'Trang Chúng tôi' }] };
+      return { text: ['Ban biên tập Xuất bản số Việt Nam: email xuatbansovietnam@gmail.com · điện thoại (024) 3754 0000 · địa chỉ 36 Xuân Thuỷ, Cầu Giấy, Hà Nội.', 'Bạn cũng có thể gửi góp ý, đề nghị đính chính, chia sẻ tư liệu hoặc đề xuất hợp tác qua mẫu liên hệ ở trang Chúng tôi.'], links: [{ href: 'about-us.html#lien-he', title: 'Liên hệ ban biên tập', meta: 'Trang Chúng tôi' }] };
     /* giới thiệu chuyên trang, ban biên tập */
     if (/(chung toi|ban bien tap|ai thuc hien|nhom thuc hien|web nay|trang nay|website nay|xbsvn|gioi thieu|muc dich|ton chi)/.test(q))
       return { text: ABOUT, links: [{ href: 'about-us.html', title: 'Về chúng tôi', meta: 'Giới thiệu, ban biên tập, nguồn tư liệu' }] };
@@ -256,14 +257,69 @@ if (chat) {
     };
   };
 
+  /* câu trả lời của AI: chữ thuần, dựng bằng DOM (không chèn HTML). Hỗ trợ gạch đầu dòng "- ", "• ", "1. " và **chữ đậm** */
+  const rich = (m, text) => {
+    let list = null;
+    const inline = (el, line) => line.split(/(\*\*[^*]+\*\*)/).forEach(part => {
+      if (/^\*\*[^*]+\*\*$/.test(part)) { const b = document.createElement('strong'); b.textContent = part.slice(2, -2); el.appendChild(b); }
+      else if (part) el.appendChild(document.createTextNode(part.replace(/\*\*/g, '')));
+    });
+    String(text).split(/\n+/).map(l => l.trim()).filter(Boolean).forEach(l => {
+      const li = l.match(/^(?:[-•*]|\d+[.)])\s+(.*)$/);
+      if (li) {
+        if (!list) { list = document.createElement('ul'); list.className = 'cbul'; m.appendChild(list); }
+        const x = document.createElement('li'); inline(x, li[1]); list.appendChild(x);
+      } else { list = null; const p = document.createElement('p'); inline(p, l); m.appendChild(p); }
+    });
+  };
+  const byId = id => ARTS.find(a => a.id === id);
+  const history = [];
+  /* AI tắt trong phiên này khi máy chủ báo chưa cấu hình / không có /api (bản xem trên máy); hết lượt thì nghỉ 1 phút */
+  let aiOffUntil = +(sessionStorage.getItem('xbs-ai-off') || 0);
+  const aiOff = ms => { aiOffUntil = Date.now() + ms; try { sessionStorage.setItem('xbs-ai-off', String(aiOffUntil)); } catch (e) {} };
+  const askAI = async q => {
+    if (Date.now() < aiOffUntil || location.protocol === 'file:') return null;
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, history: history.slice(-6) }), signal: ctl.signal });
+      const out = await r.json().catch(() => null);
+      if (r.ok && out && out.reply) return out;
+      if (r.status === 404 || r.status === 405 || (out && (out.error === 'chua-cau-hinh' || out.error === 'khoa-sai' || out.error === 'sai-nguon'))) aiOff(6 * 3600e3);
+      else if (out && (out.error === 'het-luot' || out.error === 'qua-nhanh')) aiOff(60e3);
+      return null;
+    } catch (e) { return null; } finally { clearTimeout(timer); }
+  };
+
   let busy = false;
-  const ask = q => {
+  const ask = async q => {
     q = q.trim(); if (!q || busy) return;
     busy = true; say(q, 'me');
     const typing = bubble('bot typing'); typing.setAttribute('aria-label', 'Đang trả lời'); typing.innerHTML = '<i></i><i></i><i></i>'; scroll();
-    setTimeout(() => { typing.remove(); reply(answer(q)); busy = false; }, calm ? 150 : 450 + Math.min(650, q.length * 12));
+    const t0 = performance.now();
+    const ai = await askAI(q);
+    if (ai) {
+      typing.remove();
+      const m = bubble('bot ai');
+      rich(m, ai.reply);
+      const links = (ai.links || []).map(byId).filter(Boolean);
+      if (links.length) {
+        const p = document.createElement('p'); p.className = 'cnote'; p.textContent = 'Bài liên quan trên chuyên trang:'; m.appendChild(p);
+        const ul = document.createElement('ul'); ul.className = 'clinks';
+        artLinks(links).forEach(l => {
+          const li = document.createElement('li'), a = document.createElement('a'); a.href = l.href; a.textContent = l.title; li.appendChild(a);
+          const s2 = document.createElement('small'); s2.textContent = l.meta; li.appendChild(s2); ul.appendChild(li);
+        });
+        m.appendChild(ul);
+      }
+      const n = document.createElement('p'); n.className = 'cnote aitag'; n.textContent = 'Trả lời bởi AI – có thể chưa chính xác, bạn nên đối chiếu với bài viết.'; m.appendChild(n);
+      history.push({ role: 'user', content: q }, { role: 'assistant', content: ai.reply.slice(0, 800) });
+      scroll(); busy = false; return;
+    }
+    /* chế độ tra cứu */
+    const wait = (calm ? 150 : 450 + Math.min(650, q.length * 12)) - (performance.now() - t0);
+    setTimeout(() => { typing.remove(); reply(answer(q)); busy = false; }, Math.max(0, wait));
   };
-  say('Xin chào! Mình tra cứu nhanh trong nội dung của chuyên trang: thuật ngữ xuất bản số, bài viết theo chủ đề, các chuyên mục và cách liên hệ ban biên tập. Bạn cứ gõ câu hỏi nhé.', 'bot');
+  say('Xin chào! Mình là trợ lý của chuyên trang Xuất bản số Việt Nam. Bạn cứ hỏi về xuất bản số, sách điện tử, sách nói, bản quyền, các bài viết trên web… hay bất cứ điều gì bạn muốn nhé.', 'bot');
   [...qa.map(([k]) => k), 'Bài mới nhất là gì?', 'Liên hệ ban biên tập thế nào?'].forEach(k => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.addEventListener('click', () => ask(k)); sugg.appendChild(b);
   });
@@ -619,4 +675,79 @@ $$('.aside, .zside').forEach(side => {
   };
   fit(); addEventListener('resize', fit);
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(side);
+});
+
+/* ===== Yêu cầu 9/12: TRÌNH PHÁT ÂM THANH trong bài (figure.aplayer, dựng bởi dung_trang.py) =====
+   Phát/tạm dừng, tua lùi/tới 10 giây, bấm hoặc kéo trên sóng âm/thanh tiến độ để tua, phím ← → trên sóng âm,
+   tốc độ phát, âm lượng + tắt tiếng, tải xuống, nút Lưu: nhớ bài và vị trí đang nghe trên máy người xem
+   (localStorage), mở lại bài sẽ nghe tiếp từ chỗ đã lưu. */
+$$('[data-audio]').forEach(box => {
+  const au = $('audio', box), wave = $('.apwave', box), bars = $$('.apwave i', box);
+  const fill = $('.aptrack i', box), track = $('.aptrack', box), now = $('.aptime b', box);
+  const playBtn = $('[data-ap="play"]', box), rate = $('[data-ap="rate"]', box), vol = $('[data-ap="vol"]', box);
+  const muteBtn = $('[data-ap="mute"]', box), saveBtn = $('[data-ap="save"]', box);
+  const KEY = 'xbs-audio-' + (document.body.dataset.id || location.pathname);
+  const fmtT = s => { s = Math.max(0, Math.floor(s || 0)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const dur = () => au.duration || +wave.getAttribute('aria-valuemax') || 1;
+  const draw = () => {
+    const p = Math.min(1, au.currentTime / dur()), k = Math.floor(p * bars.length);
+    fill.style.width = (p * 100) + '%';
+    bars.forEach((b, i) => { b.classList.toggle('on', i < k); b.classList.toggle('cur', i === k && p > 0); });
+    now.textContent = fmtT(au.currentTime);
+    wave.setAttribute('aria-valuenow', Math.floor(au.currentTime));
+    wave.setAttribute('aria-valuetext', fmtT(au.currentTime));
+  };
+  const seek = t => { au.currentTime = Math.max(0, Math.min(dur() - .2, t)); draw(); };
+  const at = (el, e) => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+  const write = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); return true; } catch (e) { return false; } };
+
+  playBtn.addEventListener('click', () => { au.paused ? au.play().catch(() => toast('Trình duyệt chưa phát được tệp âm thanh.')) : au.pause(); });
+  au.addEventListener('play', () => { box.classList.add('playing'); playBtn.setAttribute('aria-label', 'Tạm dừng'); });
+  au.addEventListener('pause', () => { box.classList.remove('playing'); playBtn.setAttribute('aria-label', 'Phát'); if (saveBtn.getAttribute('aria-pressed') === 'true') write({ t: au.currentTime, r: au.playbackRate }); });
+  au.addEventListener('ended', () => { box.classList.remove('playing'); });
+  au.addEventListener('timeupdate', draw);
+  au.addEventListener('loadedmetadata', draw);
+  $$('[data-ap="-10"],[data-ap="10"]', box).forEach(b => b.addEventListener('click', () => seek(au.currentTime + +b.dataset.ap)));
+
+  /* bấm / kéo trên sóng âm và thanh tiến độ */
+  [wave, track].forEach(el => {
+    let down = false;
+    el.addEventListener('pointerdown', e => { down = true; el.setPointerCapture(e.pointerId); seek(at(el, e) * dur()); });
+    el.addEventListener('pointermove', e => { if (down) seek(at(el, e) * dur()); });
+    el.addEventListener('pointerup', () => { down = false; });
+    el.addEventListener('pointercancel', () => { down = false; });
+  });
+  wave.addEventListener('keydown', e => {
+    const d = { ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30 }[e.key];
+    if (d) { e.preventDefault(); seek(au.currentTime + d); }
+    else if (e.key === 'Home') { e.preventDefault(); seek(0); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playBtn.click(); }
+  });
+
+  /* tốc độ, âm lượng */
+  rate.addEventListener('change', () => { au.playbackRate = +rate.value; });
+  vol.addEventListener('input', () => { au.volume = +vol.value; au.muted = au.volume === 0; });
+  muteBtn.addEventListener('click', () => { au.muted = !au.muted; if (!au.muted && au.volume === 0) { au.volume = .8; vol.value = .8; } });
+  au.addEventListener('volumechange', () => {
+    box.classList.toggle('muted', au.muted || au.volume === 0);
+    muteBtn.setAttribute('aria-label', au.muted ? 'Bật tiếng' : 'Tắt tiếng');
+  });
+
+  /* Lưu: nhớ bài + chỗ đang nghe */
+  const setSaved = on => { saveBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); saveBtn.title = on ? 'Đã lưu – bấm để bỏ lưu' : 'Lưu: nhớ bài và chỗ đang nghe'; };
+  const saved = read();
+  setSaved(!!saved);
+  if (saved && saved.t > 1) {
+    const resume = () => { seek(saved.t); if (saved.r) { au.playbackRate = saved.r; rate.value = String(saved.r); } };
+    au.readyState >= 1 ? resume() : au.addEventListener('loadedmetadata', resume, { once: true });
+    now.textContent = fmtT(saved.t);
+  }
+  saveBtn.addEventListener('click', () => {
+    const on = saveBtn.getAttribute('aria-pressed') !== 'true';
+    const ok = write(on ? { t: au.currentTime, r: au.playbackRate } : null);
+    setSaved(on && ok);
+    toast(!ok ? 'Trình duyệt không cho lưu trên máy này.' : on ? `Đã lưu bài nghe tại ${fmtT(au.currentTime)}. Mở lại bài sẽ nghe tiếp từ đây.` : 'Đã bỏ lưu bài nghe.');
+  });
+  addEventListener('pagehide', () => { if (saveBtn.getAttribute('aria-pressed') === 'true') write({ t: au.currentTime, r: au.playbackRate }); });
 });
