@@ -40,8 +40,8 @@ const TAGS0 = ['Xuất bản số', 'Xuất bản điện tử', 'Sách điện 
 const CATS0 = [
   { key: 'tt', name: 'Tin tức', parent: '', page: 'tin-tuc.html' },
   { key: 'pl', name: 'Pháp lý', parent: '', page: 'phap-ly.html' },
-  { key: 'chinh-sach', name: 'Chính sách phát triển xuất bản số', parent: 'pl', page: 'phap-ly.html#chinh-sach' },
-  { key: 'quan-ly', name: 'Quản lý xuất bản số', parent: 'pl', page: 'phap-ly.html#quan-ly' },
+  { key: 'van-ban', name: 'Văn bản và quy định', parent: 'pl', page: 'phap-ly.html#van-ban' },
+  { key: 'quan-ly', name: 'Quản lý và phát triển xuất bản', parent: 'pl', page: 'phap-ly.html#quan-ly' },
   { key: 'ml', name: 'Mạng lưới liên kết', parent: '', page: 'mang-luoi-lien-ket.html' },
   { key: 'tong-quan', name: 'Tổng quan và chuỗi giá trị', parent: 'ml', page: 'mang-luoi-tong-quan.html' },
   { key: 'nxb-nen-tang', name: 'Nhà xuất bản – Nền tảng', parent: 'ml', page: 'mang-luoi-nxb-nen-tang.html' },
