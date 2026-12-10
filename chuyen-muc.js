@@ -277,57 +277,141 @@
   }
 
   /* ================================================================ PHÁP LÝ */
-  /* Khung theo sheet kế hoạch: 1. Bài viết nổi bật = 3 bài mới nhất, trượt ngang (tự chạy 7 giây/bài, dừng khi rê chuột
-     hoặc đang thao tác, bấm nút/chấm/vuốt để chuyển); 2. Các bài còn lại chia hai cột theo hai tiểu mục. */
+  /* Thiết kế lại 10/12 (nội dung, số bài, ảnh giữ nguyên – chỉ đổi cách trình bày):
+     1. Banner (HTML tĩnh).
+     2. "Văn bản và quy định": các bài của tiểu mục dựng thành cuốn sổ lò xo lật được (2 trang/lượt; điện thoại 1 trang/lượt).
+     3. "Quản lý và phát triển xuất bản": dải Tin bài tiêu điểm = bài MỚI NHẤT của tiểu mục (tự cập nhật khi thêm bài vào bai-viet.js)
+        + lưới thẻ chia 4 cột, mọi bài của tiểu mục (2 hàng khi có 8 bài). */
   if (CM === 'pl') {
     const all = inCm('pl').sort(newest);
-    const feat = all.slice(0, 3);
-    const sl = $('[data-pl-feat]');
-    if (sl && feat.length) {
-      const track = $('.pltrack', sl), dots = $('.pldots', sl);
-      const slides = [], dl = [];
-      let cur = 0, timer = null;
-      const go = i => {
-        cur = (i + feat.length) % feat.length;
-        track.style.transform = `translateX(${-cur * 100}%)`;
-        slides.forEach((s, k) => { const on = k === cur; s.setAttribute('aria-hidden', on ? 'false' : 'true'); s.inert = !on; });
-        dl.forEach((d, k) => d.setAttribute('aria-current', k === cur ? 'true' : 'false'));
+    const docs = all.filter(a => a.subKey === 'van-ban');
+    const mgmt = all.filter(a => a.subKey === 'quan-ly');
+    const ACC = ['lime', 'pk', 'yl'];
+    const btnI = name => { const i = el('i'); i.appendChild(ic(name)); return i; };
+
+    /* ---------- cuốn sổ lật ---------- */
+    const bk = $('[data-pl-book]');
+    if (bk && docs.length) {
+      const mq = matchMedia('(max-width: 760px)');
+      const per = () => (mq.matches ? 1 : 2);
+      let idx = 0, busy = false;
+
+      const cover = el('div', 'bkcover');
+      const spread = el('div', 'bkspread');
+      const L = el('div', 'bkpage bkl'), R = el('div', 'bkpage bkr');
+      const rings = el('div', 'bkrings'); rings.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 9; i++) rings.appendChild(el('i'));
+      const spine = el('div', 'bkspine'); spine.setAttribute('aria-hidden', 'true');
+      const leaf = el('div', 'bkleaf'); leaf.hidden = true; leaf.setAttribute('aria-hidden', 'true');
+      const F = el('div', 'bkpage bkf'), B = el('div', 'bkpage bkb');
+      leaf.append(F, B);
+      spread.append(L, spine, R, rings, leaf);
+      cover.appendChild(spread);
+
+      const ctl = el('div', 'bkctl');
+      const prev = el('button', 'bkbtn'); prev.type = 'button';
+      const next = el('button', 'bkbtn'); next.type = 'button';
+      const dots = el('div', 'bkdots');
+      const stat = el('span', 'bkstat'); stat.setAttribute('aria-live', 'polite');
+      ctl.append(prev, dots, stat, next);
+      bk.append(cover, ctl);
+
+      /* nội dung một trang: bài thứ n, hoặc trang cuối khi hết bài */
+      const fill = (node, a, n) => {
+        node.replaceChildren();
+        node.dataset.acc = ACC[n % 3];
+        if (!a) {
+          const w = el('div', 'bkend');
+          const b = el('button', 'btn bkback'); b.type = 'button'; b.append('Lật về đầu', btnI('back'));
+          w.append(el('b', '', 'Hết văn bản'), el('p', '', 'Bạn đã xem hết các văn bản và quy định.'), b);
+          node.appendChild(w);
+          return;
+        }
+        const head = el('div', 'bkhead'); head.appendChild(el('span', 'bkbadge', `Bài ${n + 1}${n === 0 ? ' · Mới nhất' : ''}`));
+        const tx = el('div', 'bktext'); const h = el('h3'); const hl = el('a', '', a.title); hl.href = a.file; h.appendChild(hl);
+        tx.append(h, el('p', 'bkmeta', `${fmt(a)} · ${a.author}`));
+        const pic = el('a', 'bkpic'); pic.href = a.file; pic.tabIndex = -1; pic.setAttribute('aria-hidden', 'true'); pic.appendChild(img(a.img, '', 480, 360));
+        const main = el('div', 'bkmain'); main.append(tx, pic);
+        const tg = el('div', 'bktags'); a.tags.slice(0, 3).forEach(t => tg.appendChild(tagLink(t, 'bktag')));
+        const go = el('a', 'btn'); go.href = a.file; go.append('Xem chi tiết văn bản', btnI('arrow'));
+        node.append(head, main, el('p', 'bksapo', a.sapo), tg, go);
       };
-      const stop = () => { clearInterval(timer); timer = null; };
-      const start = () => { if (calm || timer || feat.length < 2) return; timer = setInterval(() => go(cur + 1), 7000); };
-      feat.forEach((a, i) => {
-        const s = el('div', 'plslide'); s.setAttribute('role', 'group'); s.setAttribute('aria-roledescription', 'slide'); s.setAttribute('aria-label', `${i + 1} / ${feat.length}`);
-        const f = el('a', 'plfeat'); f.href = a.file;
-        const p = el('div', 'pic'); p.appendChild(img(a.cover, '', 1280, 800));
-        const t = el('div', 'pltext');
-        const tg = el('div', 'pltags'); tg.appendChild(el('span', 'tag plsub', a.sub)); a.tags.slice(0, 2).forEach(x => tg.appendChild(el('span', 'tag', '#' + x)));
-        t.append(el('span', 'pldate', `${fmt(a)} · ${a.author}`), el('h3', '', a.title), el('p', '', a.sapo), tg);
-        f.append(p, t); s.appendChild(f); track.appendChild(s); slides.push(s);
-        const d = el('button', 'pldot'); d.type = 'button'; d.setAttribute('aria-label', `Bài nổi bật ${i + 1}: ${a.title}`);
-        d.addEventListener('click', () => go(i)); dots.appendChild(d); dl.push(d);
-      });
-      $('.plprev', sl).addEventListener('click', () => go(cur - 1));
-      $('.plnext', sl).addEventListener('click', () => go(cur + 1));
-      sl.addEventListener('mouseenter', stop); sl.addEventListener('mouseleave', start);
-      sl.addEventListener('focusin', stop); sl.addEventListener('focusout', e => { if (!sl.contains(e.relatedTarget)) start(); });
-      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-      /* vuốt trên màn hình cảm ứng */
+
+      const spreads = () => Math.ceil(docs.length / per());
+      const paint = fade => {
+        const p = per();
+        idx -= idx % p;
+        cover.classList.toggle('one', p === 1);
+        fill(L, docs[idx], idx);
+        if (p === 2) fill(R, docs[idx + 1], idx + 1);
+        prev.disabled = idx <= 0;
+        next.disabled = idx + p >= docs.length;
+        const lastNo = p === 2 && docs[idx + 1] ? `–${idx + 2}` : '';
+        stat.textContent = `Bài ${idx + 1}${lastNo} / ${docs.length}`;
+        prev.replaceChildren(ic('back'), document.createTextNode(idx - p >= 0 ? `Bài ${idx - p + 1}` : 'Trước'));
+        next.replaceChildren(document.createTextNode(idx + p < docs.length ? `Lật sang Bài ${idx + p + 1}` : 'Sau'), ic('arrow'));
+        dots.replaceChildren();
+        for (let i = 0; i < spreads(); i++) {
+          const d = el('button', 'bkdot'); d.type = 'button'; d.setAttribute('aria-label', `Trang ${i + 1}`);
+          d.setAttribute('aria-current', i * p === idx ? 'true' : 'false');
+          d.addEventListener('click', () => jump(i * p)); dots.appendChild(d);
+        }
+        if (fade && !calm) { cover.classList.remove('fade'); void cover.offsetWidth; cover.classList.add('fade'); }
+      };
+
+      /* lật trang 3D: tờ giấy xoay quanh gáy sổ */
+      const flip = dir => {
+        const p = per(), n = idx + dir * p;
+        if (busy || n < 0 || n >= docs.length) return;
+        if (calm || p === 1) { idx = n; paint(true); return; }
+        busy = true;
+        if (dir > 0) {
+          leaf.className = 'bkleaf nx';
+          fill(F, docs[idx + 1], idx + 1); fill(B, docs[n], n); fill(R, docs[n + 1], n + 1);
+          F.className = 'bkpage bkr bkf'; B.className = 'bkpage bkl bkb';
+        } else {
+          leaf.className = 'bkleaf pv';
+          fill(F, docs[idx], idx); fill(B, docs[n + 1], n + 1); fill(L, docs[n], n);
+          F.className = 'bkpage bkl bkf'; B.className = 'bkpage bkr bkb';
+        }
+        leaf.hidden = false;
+        const an = leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${dir > 0 ? -180 : 180}deg)` }], { duration: 850, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+        an.onfinish = () => { idx = n; paint(); leaf.hidden = true; an.cancel(); busy = false; };
+      };
+      const jump = n => { if (busy || n === idx) return; if (Math.abs(n - idx) <= per()) flip(n > idx ? 1 : -1); else { idx = n; paint(true); } };
+
+      prev.addEventListener('click', () => flip(-1));
+      next.addEventListener('click', () => flip(1));
+      cover.addEventListener('click', e => { if (e.target.closest('.bkback')) jump(0); });
+      bk.tabIndex = -1;
+      bk.addEventListener('keydown', e => { if (e.key === 'ArrowRight') flip(1); else if (e.key === 'ArrowLeft') flip(-1); });
+      /* vuốt trên cảm ứng */
       let x0 = null, swiped = false;
-      track.addEventListener('pointerdown', e => { x0 = e.clientX; swiped = false; });
-      track.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) { swiped = true; stop(); go(cur + (dx < 0 ? 1 : -1)); } });
-      track.addEventListener('click', e => { if (swiped) { e.preventDefault(); swiped = false; } }, true);   /* vuốt xong không mở bài */
-      go(0); start();
+      cover.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { x0 = e.clientX; swiped = false; } });
+      cover.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 55) { swiped = true; flip(dx < 0 ? 1 : -1); } });
+      cover.addEventListener('click', e => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+      (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(() => paint(true));
+      paint();
     }
-    $$('[data-pl]').forEach(box => {
-      const items = all.filter(a => a.subKey === box.dataset.pl && !feat.includes(a));
-      items.forEach(a => {
-        const r = el('a', 'plrow'); r.href = a.file;
-        const d = el('span', 'pld'); const [y, m, dd] = a.date.split('-');
-        d.append(el('b', '', dd), el('small', '', `th${+m}/${y}`));
-        const t = el('div', 'plt'); t.append(el('h3', '', a.title), el('p', '', a.sapo));
-        const th = el('span', 'plth'); th.appendChild(img(a.img, '', 320, 200));
-        r.append(d, t, th); box.appendChild(r);
-      });
+
+    /* ---------- dải tiêu điểm + lưới thẻ ---------- */
+    const hotBox = $('[data-pl-hot]');
+    if (hotBox && mgmt.length) {
+      const a = mgmt[0];   /* bài mới nhất của tiểu mục */
+      const hot = el('article', 'plhot');
+      const pic = el('a', 'plhotpic'); pic.href = a.file; pic.tabIndex = -1; pic.setAttribute('aria-hidden', 'true'); pic.appendChild(img(a.cover, '', 1280, 800));
+      const tx = el('div', 'plhottext');
+      const h = el('h3'); const hl = el('a', '', a.title); hl.href = a.file; h.appendChild(hl);
+      const go = el('a', 'btn'); go.href = a.file; go.append('Đọc tiếp', btnI('arrow'));
+      tx.append(el('span', 'plhotlab', 'Tin bài tiêu điểm'), h, el('p', '', a.sapo), el('span', 'plhotmeta', `${fmt(a)} · ${a.author}`), go);
+      hot.append(pic, tx); hotBox.appendChild(hot);
+    }
+    const grid = $('[data-pl-grid]');
+    if (grid) mgmt.forEach((a, i) => {
+      const c = el('a', 'plcard'); c.href = a.file; c.style.setProperty('--i', i);
+      const p = el('div', 'plcpic'); p.appendChild(img(a.img, '', 640, 400));
+      const b = el('div', 'plcbody'); b.append(el('h3', '', a.title), el('span', 'plcdate', fmt(a)));
+      c.append(p, b); grid.appendChild(c);
     });
   }
 
