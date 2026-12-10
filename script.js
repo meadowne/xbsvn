@@ -284,7 +284,8 @@ if (chat) {
       const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, history: history.slice(-6) }), signal: ctl.signal });
       const out = await r.json().catch(() => null);
       if (r.ok && out && out.reply) return out;
-      if (r.status === 404 || r.status === 405 || (out && (out.error === 'chua-cau-hinh' || out.error === 'khoa-sai' || out.error === 'sai-nguon'))) aiOff(6 * 3600e3);
+      if (r.status === 404 || r.status === 405 || (out && out.error === 'sai-nguon')) aiOff(6 * 3600e3);
+      else if (out && (out.error === 'chua-cau-hinh' || out.error === 'khoa-sai')) aiOff(5 * 60e3);   /* nhóm vừa thêm/sửa khóa thì vài phút sau dùng được */
       else if (out && (out.error === 'het-luot' || out.error === 'qua-nhanh')) aiOff(60e3);
       return null;
     } catch (e) { return null; } finally { clearTimeout(timer); }
@@ -308,6 +309,17 @@ if (chat) {
         artLinks(links).forEach(l => {
           const li = document.createElement('li'), a = document.createElement('a'); a.href = l.href; a.textContent = l.title; li.appendChild(a);
           const s2 = document.createElement('small'); s2.textContent = l.meta; li.appendChild(s2); ul.appendChild(li);
+        });
+        m.appendChild(ul);
+      }
+      /* nguồn ngoài (Wikipedia tiếng Việt) khi câu trả lời dùng tới */
+      const srcs = (ai.sources || []).filter(x => x && x.url && /^https:\/\/vi\.wikipedia\.org\//.test(x.url)).slice(0, 2);
+      if (srcs.length) {
+        const p = document.createElement('p'); p.className = 'cnote'; p.textContent = 'Nguồn tham khảo:'; m.appendChild(p);
+        const ul = document.createElement('ul'); ul.className = 'clinks';
+        srcs.forEach(x => {
+          const li = document.createElement('li'), a = document.createElement('a'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = x.title; li.appendChild(a);
+          const s2 = document.createElement('small'); s2.textContent = 'Wikipedia tiếng Việt'; li.appendChild(s2); ul.appendChild(li);
         });
         m.appendChild(ul);
       }
