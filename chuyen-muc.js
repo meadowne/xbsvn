@@ -126,6 +126,10 @@
   }
 
   /* ================================================================ TIÊU ĐIỂM & GÓC NHÌN */
+  /* Thiết kế lại 11/12 (nội dung, số bài, ảnh giữ nguyên – chỉ đổi cách trình bày):
+     1. Banner: dải thẻ bài của chuyên mục chạy liên tục từ phải sang trái, tràn hết chiều ngang.
+     2. Thách thức / Xu hướng và Giải pháp: thẻ màu xếp theo vị trí (to + dọc, rồi 2 thẻ ngang); đủ mọi bài của tiểu mục.
+     3. Đã bỏ quả cầu và thanh tiến độ bên trái. Nút Thích, Chia sẻ, sắp xếp, dải Đề xuất giữ nguyên chức năng. */
   if (CM === 'td') {
     const list = inCm('td');
     const LIKE = id => `xbs-like-${id}`;
@@ -135,12 +139,28 @@
       if (navigator.share) { try { await navigator.share({ title: a.title, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
       try { await navigator.clipboard.writeText(url); say('Đã sao chép liên kết bài viết'); } catch (e) { say('Liên kết: ' + url); }
     };
-    const tdCard = a => {
-      const art = el('article', 'tdcard');
+    /* nhãn thẻ: bài nổi bật ghi "Tiêu điểm", các bài khác lấy hashtag đầu tiên */
+    const chipText = a => (a.hot ? 'Tiêu điểm' : (a.tags && a.tags[0]) || a.sub);
+
+    /* bố cục theo nhóm 4 bài: to + dọc / ngang + ngang; phần dư 3 → to + dọc + ngang rộng; 2 → hai thẻ ngang; 1 → một thẻ rộng */
+    const kindsFor = n => {
+      const out = [];
+      for (let i = 0; i < n; i += 4) {
+        const r = Math.min(4, n - i);
+        out.push(...(r === 4 ? ['big', 'tall', 'w1', 'w2'] : r === 3 ? ['big', 'tall', 'full'] : r === 2 ? ['half', 'half'] : ['full']));
+      }
+      return out;
+    };
+
+    const tdCard = (a, kind, i) => {
+      const art = el('article', 'tdcard k-' + kind);
+      art.style.setProperty('--d', (i % 4) * 0.09 + 's');
       const pic = el('a', 'pic'); pic.href = a.file; pic.tabIndex = -1; pic.setAttribute('aria-hidden', 'true'); pic.appendChild(img(a.img, ''));
       if (a.video) { const v = el('span', 'vbadge'); v.append(ic('play'), document.createTextNode('Video')); pic.appendChild(v); }
       const h = el('h3'), ha = el('a', '', a.title); ha.href = a.file; h.appendChild(ha);
-      const more = el('a', 'rmore', 'Đọc tiếp'); more.href = a.file; more.setAttribute('aria-label', 'Đọc tiếp: ' + a.title);
+      const tag = el('span', 'tag'); tag.append(document.createTextNode(fmt(a)), el('i', 'dot'), el('b', '', chipText(a)));
+      const more = el('a', 'rmore'); more.href = a.file; more.setAttribute('aria-label', 'Đọc tiếp: ' + a.title);
+      more.append(document.createTextNode('Đọc tiếp'), ic('arrow'));
       const bar = el('div', 'tdbar');
       const like = el('button', 'tdlike'); like.type = 'button';
       const setLike = on => { like.setAttribute('aria-pressed', on); like.replaceChildren(ic('heart'), document.createTextNode(on ? 'Đã thích' : 'Thích')); };
@@ -153,43 +173,86 @@
       const sh = el('button', 'tdshare'); sh.type = 'button'; sh.append(ic('share'), document.createTextNode('Chia sẻ'));
       sh.addEventListener('click', () => share(a));
       bar.append(like, sh);
-      art.append(pic, el('span', 'tag', fmt(a)), h, el('p', '', a.sapo), more, bar);
+      const act = el('div', 'tdact'); act.append(more, bar);
+      const tx = el('div', 'tdtx'); tx.append(tag, h, el('p', '', a.sapo), act);
+      art.append(pic, tx);
+      if (kind === 'big' || kind === 'full') {
+        const w = el('span', 'tdwave'); w.setAttribute('aria-hidden', 'true');
+        for (let k = 0; k < 16; k++) { const b = el('i'); b.style.height = (28 + Math.abs(Math.sin(k * 1.7)) * 72) + '%'; b.style.animationDelay = (-k * 0.11) + 's'; w.appendChild(b); }
+        art.appendChild(w);
+      }
       return art;
     };
+
+    /* thẻ nảy lên khi cuộn tới */
+    const pop = 'IntersectionObserver' in window && !calm
+      ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); pop.unobserve(e.target); } }), { threshold: .12 })
+      : null;
+
     $$('[data-td]').forEach(grid => {
       const key = grid.dataset.td, sel = $(`[data-sort="${key}"]`);
       const items = list.filter(a => a.subKey === key);
       const draw = () => {
         const how = sel.value;
         const s = items.slice().sort(how === 'old' ? (a, b) => newest(b, a) : how === 'az' ? (a, b) => a.title.localeCompare(b.title, 'vi') : newest);
+        const kinds = kindsFor(s.length);
         grid.replaceChildren();   /* yêu cầu 9/12: bỏ ô đếm số bài, chỉ để bài của tiểu mục */
-        s.forEach(a => grid.appendChild(tdCard(a)));
+        s.forEach((a, i) => { const c = tdCard(a, kinds[i], i); grid.appendChild(c); if (pop) pop.observe(c); else c.classList.add('in'); });
       };
       sel.addEventListener('change', draw); draw();
     });
 
-    /* thanh tiến độ dọc bên trái */
-    const rail = $('.tdrail i');
-    if (rail) {
-      const secs = $$('.tdsec');
-      const upd = () => {
-        const top = secs[0].getBoundingClientRect().top + scrollY, end = secs[secs.length - 1].getBoundingClientRect().bottom + scrollY - innerHeight;
-        const p = Math.min(1, Math.max(0, (scrollY - top + innerHeight * .4) / Math.max(1, end - top + innerHeight * .4)));
-        rail.style.transform = `scaleY(${p})`;
-        $('.tdrail').classList.toggle('on', scrollY > top - innerHeight * .6);
+    /* dải thẻ chạy liên tục từ phải sang trái: bài của chuyên mục, lặp vòng, cong nhẹ như ảnh mẫu */
+    const flow = $('[data-td-flow]');
+    if (flow && list.length) {
+      const arts = list.slice().sort(newest);
+      const mk = (a, dup) => {
+        const c = el('a', 'tdfc'); c.href = a.file;
+        if (dup) { c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); }
+        const p = img(a.img, '', 320, 420); p.loading = 'eager'; c.appendChild(p);
+        const cap = el('span', 'cap'), d = el('small');
+        d.append(ic('clock'), document.createTextNode(fmt(a)));
+        cap.append(el('b', '', a.title), d);
+        c.append(el('span', 'chip' + (a.hot ? ' hot' : ''), chipText(a)), cap);
+        return c;
       };
-      addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+      let cards = [], cw = 230, H0 = 200, step = 252, total = 0, vw = 0, sh = 340, off = 0, cur = -1, hold = false, seen = true, running = false, last = 0;
+      const SPEED = 44;   /* px mỗi giây */
+      const frame = dt => {
+        if (!hold) off += dt * .001 * SPEED;
+        const mid = vw / 2; let bi = 0, bd = 9;
+        cards.forEach((c, i) => {
+          const x = (((i * step - off) % total) + total) % total - step;
+          const d = (x + cw / 2 - mid) / mid, ad = Math.min(1.25, Math.abs(d));
+          const h = H0 * (1 + .5 * Math.pow(ad, 1.4));
+          c.style.height = h + 'px';
+          c.style.transform = `translate3d(${x.toFixed(1)}px,${((sh - h) / 2).toFixed(1)}px,${(-ad * 90).toFixed(0)}px) rotateY(${(d * 30).toFixed(1)}deg) rotateZ(${(d * -2).toFixed(2)}deg)`;
+          if (ad < bd) { bd = ad; bi = i; }
+        });
+        if (bi !== cur) { if (cards[cur]) cards[cur].classList.remove('on'); cards[bi].classList.add('on'); cur = bi; }
+      };
+      const loop = t => {
+        if (!seen || document.hidden) { running = false; return; }
+        const dt = Math.min(64, t - last); last = t; frame(dt); requestAnimationFrame(loop);
+      };
+      const start = () => { if (running || calm) return; running = true; last = performance.now(); requestAnimationFrame(loop); };
+      const build = () => {
+        flow.replaceChildren(); cards = []; cur = -1;
+        if (calm) { flow.classList.add('calm'); arts.forEach(a => flow.appendChild(mk(a))); return; }
+        vw = flow.clientWidth; cw = vw < 640 ? 170 : vw < 1000 ? 200 : 230; H0 = Math.round(cw * .86); step = cw + 22;
+        sh = Math.round(H0 * 1.6 + 24); flow.style.height = sh + 'px'; flow.style.setProperty('--cw', cw + 'px');
+        const M = Math.ceil((vw / step + 3) / arts.length) * arts.length; total = M * step;
+        for (let i = 0; i < M; i++) { const c = mk(arts[i % arts.length], i >= arts.length); flow.appendChild(c); cards.push(c); }
+        frame(0); start();
+      };
+      build();
+      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (flow.clientWidth !== vw) build(); }, 150); });
+      /* dừng khi rê chuột / lấy tiêu điểm bàn phím vào dải, để bấm vào thẻ dễ hơn */
+      flow.addEventListener('pointerenter', () => { hold = true; }); flow.addEventListener('pointerleave', () => { hold = false; });
+      flow.addEventListener('focusin', () => { hold = true; }); flow.addEventListener('focusout', () => { hold = false; });
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) start(); }).observe(flow);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
     }
-
-    /* thẻ nổi quanh quả cầu: 2 bài mới nhất */
-    const gc = $('[data-globe-cards]');
-    if (gc) list.slice().sort(newest).slice(0, 2).forEach((a, i) => {
-      const c = el('a', 'gcard g' + i); c.href = a.file;
-      const p = el('span', 'gpic'); p.appendChild(img(a.img, '', 96, 60));
-      const t = el('span', 'gt'); t.append(el('b', '', a.title), el('small', '', 'Đọc ngay →'));
-      c.append(p, t); gc.appendChild(c);
-    });
-    globe($('[data-globe]'));
 
     /* Đề xuất (yêu cầu 9/12, ảnh mẫu image17): thẻ tối có ảnh, nhãn chuyên mục, nút trước/sau – bài của các chuyên mục khác.
        Lấy bài có ảnh thật, xen kẽ các chuyên mục (Tin tức, Mạng lưới, Pháp lý), mới nhất trước. */
@@ -214,66 +277,6 @@
       };
       dx.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
     }
-  }
-
-  /* quả cầu mạng lưới tương tác (kéo để xoay, rê chuột để làm sáng nút) */
-  function globe(box) {
-    if (!box) return;
-    const cv = $('canvas', box), ctx = cv.getContext('2d');
-    const N = 220, pts = [];
-    for (let i = 0; i < N; i++) {       // điểm phân bố đều trên mặt cầu (xoắn Fibonacci)
-      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996;
-      pts.push([Math.cos(th) * r, y, Math.sin(th) * r, i % 23 === 0]);
-    }
-    const links = [];
-    for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
-      const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]);
-      if (d < .2) links.push([i, j]);
-    }
-    let rotY = .6, rotX = -.35, vel = calm ? 0 : .0035, drag = null, mouse = null, W = 0, H = 0, dpr = 1, running = true;
-    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
-    size(); addEventListener('resize', size);
-    const frame = () => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      const R = Math.min(W, H) * .42, cx = W / 2, cy = H / 2;
-      const cy1 = Math.cos(rotY), sy1 = Math.sin(rotY), cx1 = Math.cos(rotX), sx1 = Math.sin(rotX);
-      const P = pts.map(([x, y, z, big]) => {
-        const x1 = x * cy1 + z * sy1, z1 = -x * sy1 + z * cy1;
-        const y2 = y * cx1 - z1 * sx1, z2 = y * sx1 + z1 * cx1;
-        return [cx + x1 * R, cy + y2 * R, z2, big];
-      });
-      // vầng sáng
-      const g = ctx.createRadialGradient(cx, cy, R * .2, cx, cy, R * 1.25);
-      g.addColorStop(0, 'rgba(127,255,0,.10)'); g.addColorStop(.7, 'rgba(33,68,79,.25)'); g.addColorStop(1, 'rgba(7,23,34,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, 7); ctx.fill();
-      ctx.strokeStyle = 'rgba(127,255,0,.35)'; ctx.setLineDash([3, 9]); ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-      ctx.lineWidth = 1;
-      links.forEach(([i, j]) => {
-        const a = P[i], b = P[j], z = (a[2] + b[2]) / 2;
-        ctx.strokeStyle = `rgba(160,220,210,${.05 + Math.max(0, z) * .28})`;
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      });
-      P.forEach(([x, y, z, big]) => {
-        const near = mouse && Math.hypot(mouse[0] - x, mouse[1] - y) < 36 && z > 0;
-        const r = (big ? 4.6 : 1.7) * (.6 + (z + 1) * .4) * (near ? 1.8 : 1);
-        ctx.fillStyle = big || near ? `rgba(127,255,0,${.35 + Math.max(0, z) * .65})` : `rgba(255,255,255,${.15 + Math.max(0, z) * .7})`;
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-        if (big && z > .2) { ctx.strokeStyle = 'rgba(127,255,0,.5)'; ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 7); ctx.stroke(); }
-      });
-    };
-    const loop = () => { if (!running) return; if (!drag) rotY += vel; frame(); requestAnimationFrame(loop); };
-    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    cv.addEventListener('pointerdown', e => { drag = { p: pos(e), y: rotY, x: rotX }; cv.setPointerCapture(e.pointerId); box.classList.add('dragging'); });
-    cv.addEventListener('pointermove', e => {
-      mouse = pos(e);
-      if (drag) { rotY = drag.y + (mouse[0] - drag.p[0]) * .008; rotX = Math.max(-1.2, Math.min(1.2, drag.x + (mouse[1] - drag.p[1]) * .008)); if (calm) frame(); }
-      else if (calm) frame();
-    });
-    const up = () => { drag = null; box.classList.remove('dragging'); };
-    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-    cv.addEventListener('pointerleave', () => { mouse = null; if (calm) frame(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on && !running) { running = true; loop(); } running = on; }).observe(box);
-    frame(); if (!calm) loop();
   }
 
   /* ================================================================ PHÁP LÝ */
