@@ -180,6 +180,7 @@ if (chat) {
     { k: ['tieu diem', 'goc nhin'], name: 'Tiêu điểm & Góc nhìn', href: 'tieu-diem-goc-nhin.html', d: 'Những vấn đề nóng của xuất bản số và góc nhìn của người trong nghề, chia thành Thách thức và Xu hướng và Giải pháp.' },
     { k: ['phap ly', 'luat', 'chinh sach', 'van ban', 'nghi dinh', 'thong tu'], name: 'Pháp lý', href: 'phap-ly.html', d: 'Chính sách, văn bản pháp luật và công tác quản lý nhà nước đối với hoạt động xuất bản trong môi trường số.' },
     { k: ['multimedia', 'video', 'phong su', 'da phuong tien'], name: 'Multimedia', href: 'multimedia.html', d: 'Nhìn, nghe và khám phá những chuyển động của ngành xuất bản trong không gian số: video, phóng sự, hành trình một cuốn sách số và mục Giải mã xuất bản số.' },
+    { k: ['thu vien tuong tac', 'thu vien so', 'goi y sach', 'gu doc', 'he doc', 'trac nghiem doc', 'thu thach doc', 'landing'], name: 'Thư viện tương tác', href: 'thu-vien-tuong-tac.html', d: 'Thư viện tương tác: 20 đầu sách trên 4 kệ theo hệ đọc (trinh thám, ngôn tình, tiểu thuyết, tri thức), trắc nghiệm “Bạn thuộc hệ đọc nào?”, gợi ý theo tâm trạng và thử thách 7 ngày cùng sách; mỗi cuốn dẫn tới nền tảng có bản quyền.' },
     { k: ['hashtag', 'chu de', 'tu khoa'], name: 'Hashtag', href: 'hashtag.html', d: 'Mọi bài trên chuyên trang được gắn hashtag; bấm một hashtag để xem các bài cùng chủ đề.' },
     { k: ['cms', 'quan tri', 'admin'], name: 'CMS (bản mô phỏng)', href: 'admin/index.html', d: 'Hệ thống quản trị nội dung mô phỏng của chuyên trang: kho bài, hàng chờ biên tập, phê duyệt, SEO.' }
   ];

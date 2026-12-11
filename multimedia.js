@@ -71,50 +71,77 @@
     b.replaceWith(m); m.focus && m.focus();
   }));
 
-  /* 4. photo story */
+  /* 4. photo story (yêu cầu 11/12): ảnh co giãn gần kín màn hình (không cắt, nền là chính ảnh làm mờ); tự chuyển 5 giây,
+        thanh tiến độ chạy theo; mũi tên / phím ← → / vuốt chuyển ngay và đếm lại từ đầu; rê chuột lên ảnh (hoặc giữ ngón tay,
+        hoặc nút ❚❚) để tạm dừng; tới ảnh cuối của câu chuyện thì dừng lại và hiện nút "Đọc bài đầy đủ". */
   const dlg = $('.mxviewer'), dataEl = $('#mx-stories-data');
   if (dlg && dataEl) {
     const STORIES = JSON.parse(dataEl.textContent), WAIT = 5000;
-    const bar = $('.mxvbar', dlg), img = $('.mxvfig img', dlg), cap = $('.mxvfig figcaption', dlg);
-    let s = 0, k = 0, timer = 0, holding = false, opener = null;
+    const bar = $('.mxvbar', dlg), stage = $('.mxvstage', dlg), img = $('img', stage), cap = $('.mxvcap', dlg), bgv = $('.mxvbg', dlg);
+    const title = $('.mxvtitle', dlg), count = $('.mxvcount', dlg), more = $('.mxvmore', dlg), pbtn = $('.mxvplay', dlg);
+    const nextBtn = $('.mxvnav.next', dlg), prevBtn = $('.mxvnav.prev', dlg);
+    let s = 0, k = 0, timer = 0, hover = false, paused = calm, opener = null;
+    const isLast = () => k === STORIES[s].photos.length - 1;
+    const fit = () => {   // phóng ảnh vừa khung (kể cả ảnh nhỏ hơn khung), giữ nguyên tỉ lệ
+      const p = STORIES[s].photos[k], W = stage.clientWidth, H = stage.clientHeight;
+      if (!W || !H) return;
+      const r = Math.min(W / p.w, H / p.h);
+      img.style.width = Math.floor(p.w * r) + 'px'; img.style.height = Math.floor(p.h * r) + 'px';
+    };
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    const held = () => paused || hover;
+    const state = () => {
+      dlg.classList.toggle('hold', held());
+      const t = paused ? 'Tiếp tục tự chạy' : 'Tạm dừng tự chạy';
+      pbtn.setAttribute('aria-pressed', paused); pbtn.setAttribute('aria-label', t); pbtn.classList.toggle('on', paused);
+    };
+    const done = () => { timer = 0; if (isLast()) dlg.classList.add('end'); else { k++; show(); } };
+    const left = () => {   // thời gian còn lại của ảnh đang xem, đọc từ thanh tiến độ
+      const i = $('.mxvbar span.run i', dlg); if (!i || calm) return WAIT;
+      return Math.max(300, WAIT * (1 - i.getBoundingClientRect().width / i.parentElement.getBoundingClientRect().width));
+    };
+    const resume = () => { state(); stop(); if (!held() && !dlg.classList.contains('end')) timer = setTimeout(done, left()); };
     const show = () => {
       const st = STORIES[s], p = st.photos[k];
       $('.mxvhead .mxtag', dlg).textContent = `Photo story · ${st.label}`;
-      $('.mxvtitle', dlg).textContent = st.title;
-      $('.mxvmore', dlg).href = st.href;
-      img.src = p.src; img.width = p.w; img.height = p.h; img.alt = p.cap || st.title;
+      title.textContent = st.title; title.href = st.href; more.href = st.href;
+      count.textContent = `${k + 1}/${st.photos.length}`;
+      img.src = p.src; img.alt = p.cap || st.title; fit();
+      bgv.style.backgroundImage = `url("${p.src}")`;
       img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
       cap.textContent = p.cap || '';
+      dlg.classList.remove('end'); dlg.classList.toggle('last', isLast());
+      nextBtn.disabled = isLast() && s === STORIES.length - 1; prevBtn.disabled = k === 0 && s === 0;
       bar.replaceChildren(...st.photos.map((_, j) => { const x = el('span', j < k ? 'done' : j === k ? 'run' : ''); x.style.setProperty('--t', WAIT + 'ms'); x.appendChild(el('i')); return x; }));
-      clearTimeout(timer);
-      if (!calm && !holding) timer = setTimeout(next, WAIT);
+      stop(); state(); if (!held()) timer = setTimeout(done, WAIT);
     };
-    const next = () => { const st = STORIES[s]; if (k < st.photos.length - 1) k++; else if (s < STORIES.length - 1) { s++; k = 0; } else { close(); return; } show(); };
-    const prev = () => { if (k > 0) k--; else if (s > 0) { s--; k = STORIES[s].photos.length - 1; } show(); };
-    const open = (i, from) => { s = i; k = 0; opener = from; holding = false; dlg.classList.remove('hold'); dlg.showModal(); show(); };
-    const close = () => { clearTimeout(timer); if (dlg.open) dlg.close(); };
-    dlg.addEventListener('close', () => { clearTimeout(timer); if (opener) opener.focus(); });
+    const next = () => { if (!isLast()) k++; else if (s < STORIES.length - 1) { s++; k = 0; } else return; show(); };
+    const prev = () => { if (k > 0) k--; else if (s > 0) { s--; k = STORIES[s].photos.length - 1; } else return; show(); };
+    const open = (i, from) => { s = i; k = 0; opener = from; hover = false; dlg.showModal(); show(); requestAnimationFrame(fit); };
+    const close = () => { stop(); if (dlg.open) dlg.close(); };
+    dlg.addEventListener('close', () => { stop(); if (opener) opener.focus(); });
     $$('[data-story]').forEach(b => b.addEventListener('click', () => open(+b.dataset.story, b)));
-    $('.mxvnav.next', dlg).addEventListener('click', next);
-    $('.mxvnav.prev', dlg).addEventListener('click', prev);
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
     $('.mxvx', dlg).addEventListener('click', close);
-    dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); next(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); } });
-    const fig = $('.mxvfig', dlg);
-    const hold = on => {
-      holding = on; dlg.classList.toggle('hold', on);
-      clearTimeout(timer);
-      if (!on && !calm) { const run = $('.mxvbar span.run i', dlg); const w = run ? run.getBoundingClientRect().width / run.parentElement.getBoundingClientRect().width : 0; timer = setTimeout(next, Math.max(400, WAIT * (1 - w))); }
-    };
-    fig.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); });
-    fig.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(false); });
+    pbtn.addEventListener('click', () => { paused = !paused; resume(); });
+    addEventListener('resize', () => { if (dlg.open) fit(); });
+    dlg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+    img.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; state(); stop(); } });
+    img.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; resume(); } });
     let x0 = null, t0 = 0;
-    fig.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; x0 = e.clientX; t0 = Date.now(); hold(true); });
-    fig.addEventListener('pointerup', e => {
+    stage.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; x0 = e.clientX; t0 = Date.now(); hover = true; state(); stop(); });
+    stage.addEventListener('pointerup', e => {
       if (x0 === null) return;
-      const dx = e.clientX - x0, quick = Date.now() - t0 < 300; x0 = null; hold(false);
+      const dx = e.clientX - x0, quick = Date.now() - t0 < 300; x0 = null; hover = false;
       if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
       else if (quick) (e.clientX < innerWidth / 2 ? prev : next)();
+      else resume();
     });
+    stage.addEventListener('pointercancel', () => { x0 = null; hover = false; resume(); });
   }
 
   /* 5. mini quiz */
