@@ -53,7 +53,7 @@ const CATS0 = [
   { key: 'xu-huong-giai-phap', name: 'Xu hướng và Giải pháp', parent: 'td', page: 'tieu-diem-goc-nhin.html#xu-huong-giai-phap' },
   { key: 'mm', name: 'Multimedia', parent: '', page: 'multimedia.html' }
 ];
-const PAGES = ['', 'about-us.html', 'tin-tuc.html', 'phap-ly.html', 'mang-luoi-lien-ket.html', 'mang-luoi-tong-quan.html', 'mang-luoi-nxb-nen-tang.html', 'mang-luoi-cong-nghe-ban-quyen.html', 'mang-luoi-truyen-thong-cong-dong.html', 'mang-luoi-giao-duc-thu-vien.html', 'tieu-diem-goc-nhin.html', 'multimedia.html'];
+const PAGES = ['', 'about-us.html', 'tin-tuc.html', 'phap-ly.html', 'mang-luoi-lien-ket.html', 'mang-luoi-tong-quan.html', 'mang-luoi-nxb-nen-tang.html', 'mang-luoi-cong-nghe-ban-quyen.html', 'mang-luoi-truyen-thong-cong-dong.html', 'mang-luoi-giao-duc-thu-vien.html', 'tieu-diem-goc-nhin.html', 'multimedia.html', 'thu-vien-tuong-tac.html'];
 const PUB = { published: 'Đang công khai', scheduled: 'Đã lên lịch', never: 'Chưa từng xuất bản', unpublished: 'Đã gỡ', archived: 'Lưu trữ' };
 const STAGES = [['draft', 'Bản nháp'], ['editing', 'Đang biên tập'], ['review', 'Kiểm tra nguồn & SEO'], ['approval', 'Chờ duyệt']];
 const STAGE = { ...Object.fromEntries(STAGES), approved: 'Đã duyệt – chờ lịch' };
