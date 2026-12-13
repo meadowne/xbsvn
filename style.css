@@ -806,3 +806,34 @@ footer .fnote b{color:#fff;font-weight:600}
 .chatbox .msg .cbul li{line-height:1.5}
 .chatbox .msg strong{color:#fff;font-weight:700}
 .chatbox .msg .aitag{font-size:.7rem;opacity:.8}
+/* 13/12 – trang chủ, khối "Trải nghiệm đa phương tiện": khung phóng sự hiện ảnh khung hình của video (như thẻ video Multimedia),
+   nút ▶ tròn lime ở giữa, nhãn ở góc; bấm ▶ phát đoạn phóng sự tại chỗ (script.js). Dưới khung: tên bài + "Đọc bài". */
+.reel.reelshot,.multi .reel.reelshot{aspect-ratio:16/9}
+.reelshot>img.poster{transition:scale .6s}
+.reelshot:hover>img.poster{scale:1.03}
+.reelshot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07172200 55%,#071722a6);pointer-events:none}
+.reelshot.on::after{content:none}
+.reelshot .reellabel{position:absolute;right:16px;top:16px;z-index:2;background:#fff;color:var(--night);border-radius:99px;padding:5px 14px;font-size:.78rem;font-weight:700}
+.reelshot .playline.reelplay{inset:auto;left:50%;top:50%;z-index:2;width:92px;height:92px;margin:-46px;padding:0;gap:0;border-radius:50%;background:var(--lime);color:var(--night);display:grid;place-items:center;font-size:1rem;box-shadow:0 0 0 12px var(--lime-glow);transition:scale .25s,box-shadow .25s}
+.reelshot .playline.reelplay svg{width:36px;height:36px;fill:currentColor;margin-left:6px}
+.reelshot .playline.reelplay:hover,.reelshot .playline.reelplay:focus-visible{scale:1.08;box-shadow:0 0 0 22px var(--lime-glow)}
+.reelcap{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin:18px 4px 0;font-size:1.05rem;font-weight:600;line-height:1.45}
+.reelcap a{color:var(--night);text-decoration:none}
+.reelcap>a:first-child:hover{color:var(--lime-deep)}
+.reelcap .reelmore{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;color:var(--lime-deep);white-space:nowrap}
+.reelcap .reelmore .ic{width:18px;height:18px;transition:translate .2s}
+.reelcap .reelmore:hover .ic{translate:4px 0}
+@media(max-width:640px){
+  .reelshot .reellabel{right:10px;top:10px;font-size:.7rem;padding:4px 10px}
+  .reelshot .reelsub{display:none}
+  .reelshot .playline.reelplay{width:66px;height:66px;margin:-33px}
+  .reelshot .playline.reelplay svg{width:28px;height:28px}
+  .reelcap{font-size:.95rem}
+}
+/* 13/12 – video đầu trang chủ: thử phát có tiếng; trình duyệt chặn thì phát không tiếng và gợi ý "Bấm để bật tiếng"
+   (nút loa nháy nhẹ), tự bật tiếng ở lần chạm/bấm đầu tiên vào trang. */
+.vbtn.vsnd-hint{width:auto;padding:0 14px 0 10px;border-radius:99px;gap:6px;display:flex;align-items:center;background:var(--lime);color:var(--night);border-color:var(--lime);font-size:.82rem;font-weight:700;animation:vsndpulse 1.6s ease-in-out infinite}
+.vbtn.vsnd-hint svg{flex:none}
+@keyframes vsndpulse{0%,100%{box-shadow:0 0 0 0 #7fff0080}50%{box-shadow:0 0 0 10px #7fff0000}}
+.reel .vctl:has(.vsnd-hint){opacity:1}
+@media(prefers-reduced-motion:reduce){.vbtn.vsnd-hint{animation:none}.reelshot>img.poster,.reelshot .playline.reelplay{transition:none}}

@@ -424,4 +424,15 @@ ${laiTxt}
   renderCatalog(); drawQ(); drawRes(); drawMood(); drawDays(); hud();
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting ? 1 : 0; }, { threshold: .05 }).observe(q('#tvApp'));
   requestAnimationFrame(loop);
+
+  /* 13/12: mở thẳng một cuốn từ kết quả tìm kiếm của web – đường dẫn thu-vien-tuong-tac.html#sach-<mã sách> */
+  const moTheoDuongDan = () => {
+    const m = /^#sach-(.+)$/.exec(location.hash);
+    const i = m ? B.findIndex(b => b.ma === decodeURIComponent(m[1])) : -1;
+    if (i < 0) return;
+    q('#thu-vien').scrollIntoView({ block: 'start' });
+    book(i);
+  };
+  addEventListener('hashchange', moTheoDuongDan);
+  moTheoDuongDan();
 })();

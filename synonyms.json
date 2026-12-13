@@ -1,0 +1,1748 @@
+{
+ "_ghi_chu": "Từ điển tìm kiếm (yêu cầu 13/12), dùng cùng glossary.json. Mọi chuỗi được so ở dạng chuẩn hóa: chữ thường, bỏ dấu tiếng Việt, đ→d, bỏ dấu câu; chữ Trung/Nhật/Hàn/Thái/Ả Rập/Hindi so theo chuỗi con. khai_niem: các cách gọi khác của một khái niệm trong glossary.json (viết tắt, biến thể, lỗi gõ hay gặp, ngôn ngữ khác). phan_biet_hoa: dấu hiệu chỉ tính khi đúng chữ hoa trong bài (vd. 'AI' khác 'ai' = ai đó). thuc_the: nhà xuất bản, đơn vị làm sách, nền tảng (chỉ giữ những đơn vị thật sự được nhắc trong bài – dung_trang.py tự bỏ đơn vị không có bài nào). tu_thuong: từ thông dụng tiếng nước ngoài → tiếng Việt (không dấu). bo_qua: từ hỏi/từ nối không dùng để so. y_dinh: quy tắc nhận diện mục đích tìm kiếm.",
+ "khai_niem": {
+  "xuat-ban-so": [
+   "xuất bản số",
+   "xbs",
+   "digital publishing",
+   "digital publication",
+   "e-publishing",
+   "epublishing",
+   "数码出版",
+   "數碼出版",
+   "デジタルパブリッシング",
+   "publication numérique",
+   "edición digital",
+   "publicação digital",
+   "penerbitan digital",
+   "цифровое издательство",
+   "цифровое издание",
+   "digitales verlagswesen"
+  ],
+  "xuat-ban-dien-tu": [
+   "xuất bản điện tử",
+   "xbđt",
+   "electronic publishing",
+   "e publishing",
+   "电子出版物",
+   "電子出版物",
+   "édition électronique",
+   "publicación electrónica"
+  ],
+  "he-sinh-thai-xuat-ban-so": [
+   "hệ sinh thái xuất bản",
+   "hệ sinh thái",
+   "ecosystem",
+   "生态系统",
+   "生態系",
+   "エコシステム",
+   "생태계",
+   "écosystème",
+   "ecosistema",
+   "ökosystem",
+   "экосистема",
+   "ekosistem",
+   "ecossistema"
+  ],
+  "xuat-ban": [
+   "xuất bản",
+   "publishing",
+   "publish",
+   "出版",
+   "출판",
+   "édition",
+   "edición",
+   "penerbitan",
+   "publicação",
+   "издательское дело"
+  ],
+  "nha-xuat-ban": [
+   "nhà xuất bản",
+   "nxb",
+   "publisher",
+   "publishers",
+   "publishing house",
+   "publishing houses",
+   "出版社",
+   "출판사",
+   "maison d'édition",
+   "éditeur",
+   "éditeurs",
+   "editorial",
+   "editoriales",
+   "editora",
+   "verlag",
+   "verlage",
+   "издательство",
+   "издательства",
+   "สำนักพิมพ์",
+   "penerbit",
+   "دار النشر",
+   "प्रकाशक"
+  ],
+  "xuat-ban-pham": [
+   "xuất bản phẩm",
+   "xbp",
+   "publication",
+   "publications",
+   "出版物",
+   "出版品",
+   "출판물"
+  ],
+  "phat-hanh-sach": [
+   "phát hành sách",
+   "phát hành",
+   "phân phối sách",
+   "book distribution",
+   "distribution",
+   "bookstore",
+   "nhà sách",
+   "hiệu sách",
+   "图书发行",
+   "書店",
+   "서점",
+   "librairie",
+   "librería",
+   "buchhandlung",
+   "книжный магазин",
+   "toko buku"
+  ],
+  "ban-quyen": [
+   "bản quyền",
+   "quyền tác giả",
+   "copyright",
+   "copyrights",
+   "copy right",
+   "author rights",
+   "authors rights",
+   "author's rights",
+   "版权",
+   "版權",
+   "著作权",
+   "著作權",
+   "著作権",
+   "저작권",
+   "droit d'auteur",
+   "droits d'auteur",
+   "derecho de autor",
+   "derechos de autor",
+   "direito autoral",
+   "direitos autorais",
+   "urheberrecht",
+   "авторское право",
+   "авторские права",
+   "ลิขสิทธิ์",
+   "hak cipta",
+   "حقوق المؤلف",
+   "حقوق النشر",
+   "कॉपीराइट"
+  ],
+  "quyen-lien-quan": [
+   "quyền liên quan",
+   "related rights",
+   "neighbouring rights",
+   "neighboring rights",
+   "邻接权",
+   "鄰接權",
+   "著作隣接権",
+   "저작인접권",
+   "droits voisins",
+   "derechos conexos",
+   "смежные права",
+   "hak terkait"
+  ],
+  "vi-pham-ban-quyen": [
+   "vi phạm bản quyền",
+   "xâm phạm bản quyền",
+   "xâm phạm quyền tác giả",
+   "sách lậu",
+   "ebook lậu",
+   "in lậu",
+   "sách giả",
+   "piracy",
+   "pirated",
+   "copyright infringement",
+   "infringement",
+   "counterfeit",
+   "盗版",
+   "盜版",
+   "海賊版",
+   "해적판",
+   "piratage",
+   "contrefaçon",
+   "piratería",
+   "pirataria",
+   "piraterie",
+   "пиратство",
+   "pembajakan",
+   "cetak rompak",
+   "القرصنة"
+  ],
+  "so-huu-tri-tue": [
+   "sở hữu trí tuệ",
+   "shtt",
+   "intellectual property",
+   "知识产权",
+   "智慧財產權",
+   "知的財産",
+   "지식재산",
+   "propriété intellectuelle",
+   "propiedad intelectual",
+   "geistiges eigentum",
+   "интеллектуальная собственность",
+   "kekayaan intelektual",
+   "harta intelek",
+   "propriedade intelectual",
+   "الملكية الفكرية"
+  ],
+  "drm": [
+   "drm",
+   "digital rights management",
+   "quản lý quyền số",
+   "quản lý quyền kỹ thuật số",
+   "quản lý bản quyền số",
+   "bảo vệ bản quyền số",
+   "数字版权管理",
+   "數位版權管理",
+   "デジタル著作権管理",
+   "디지털 저작권 관리",
+   "gestion des droits numériques",
+   "gestión de derechos digitales",
+   "управление цифровыми правами"
+  ],
+  "watermark": [
+   "watermark",
+   "watermarking",
+   "digital watermarking",
+   "thủy vân",
+   "thuỷ vân",
+   "dấu bản quyền",
+   "水印",
+   "浮水印",
+   "電子透かし",
+   "워터마크",
+   "filigrane",
+   "tatouage numérique",
+   "marca de agua",
+   "wasserzeichen",
+   "водяной знак"
+  ],
+  "sach-dien-tu": [
+   "sách điện tử",
+   "sách số",
+   "ebook",
+   "ebooks",
+   "e-book",
+   "e-books",
+   "e book",
+   "electronic book",
+   "digital book",
+   "电子书",
+   "電子書",
+   "電子書籍",
+   "電子ブック",
+   "전자책",
+   "이북",
+   "livre numérique",
+   "livre électronique",
+   "libro electrónico",
+   "libro digital",
+   "e-buch",
+   "электронная книга",
+   "электронные книги",
+   "อีบุ๊ก",
+   "buku elektronik",
+   "buku digital",
+   "e-buku",
+   "livro digital",
+   "livro eletrônico",
+   "كتاب إلكتروني",
+   "ई बुक"
+  ],
+  "sach-noi": [
+   "sách nói",
+   "sách audio",
+   "audiobook",
+   "audiobooks",
+   "audio book",
+   "audio books",
+   "有声书",
+   "有聲書",
+   "有声读物",
+   "オーディオブック",
+   "오디오북",
+   "livre audio",
+   "livres audio",
+   "audiolibro",
+   "audiolibros",
+   "hörbuch",
+   "hörbücher",
+   "аудиокнига",
+   "аудиокниги",
+   "หนังสือเสียง",
+   "buku audio",
+   "audiolivro",
+   "audiolivros",
+   "كتاب صوتي",
+   "ऑडियोबुक"
+  ],
+  "sach-in": [
+   "sách in",
+   "sách giấy",
+   "print book",
+   "printed book",
+   "paper book",
+   "纸质书",
+   "紙本書",
+   "紙の本",
+   "종이책",
+   "livre imprimé",
+   "libro impreso",
+   "печатная книга",
+   "buku cetak"
+  ],
+  "sach": [
+   "sách",
+   "đầu sách",
+   "book",
+   "books",
+   "图书",
+   "圖書",
+   "書籍",
+   "livre",
+   "livres",
+   "libro",
+   "libros",
+   "buch",
+   "bücher",
+   "книга",
+   "книги",
+   "หนังสือ",
+   "buku",
+   "livro",
+   "livros",
+   "كتاب",
+   "كتب",
+   "पुस्तक",
+   "किताब"
+  ],
+  "bien-tap": [
+   "biên tập",
+   "biên tập viên",
+   "editing",
+   "editor",
+   "editors",
+   "编辑",
+   "編輯",
+   "編集",
+   "편집",
+   "rédaction",
+   "lektorat",
+   "редактирование",
+   "penyuntingan"
+  ],
+  "luat-xuat-ban": [
+   "luật xuất bản",
+   "publishing law",
+   "law on publishing",
+   "出版法",
+   "출판법",
+   "loi sur l'édition",
+   "ley de edición",
+   "закон об издательской деятельности"
+  ],
+  "luu-chieu": [
+   "lưu chiểu",
+   "nộp lưu chiểu",
+   "legal deposit",
+   "呈缴",
+   "送存",
+   "納本",
+   "납본",
+   "dépôt légal",
+   "depósito legal",
+   "pflichtexemplar",
+   "обязательный экземпляр"
+  ],
+  "isbn": [
+   "isbn",
+   "e-isbn",
+   "eisbn",
+   "mã số sách",
+   "书号",
+   "書號"
+  ],
+  "metadata": [
+   "metadata",
+   "siêu dữ liệu",
+   "meta data",
+   "元数据",
+   "後設資料",
+   "詮釋資料",
+   "メタデータ",
+   "메타데이터",
+   "métadonnées",
+   "metadatos",
+   "metadaten",
+   "метаданные"
+  ],
+  "epub": [
+   "epub",
+   "e-pub",
+   "epub3",
+   "epub 3"
+  ],
+  "onix": [
+   "onix",
+   "onix for books"
+  ],
+  "chuyen-doi-so": [
+   "chuyển đổi số",
+   "cđs",
+   "số hóa",
+   "số hoá",
+   "digital transformation",
+   "digitalization",
+   "digitisation",
+   "digitization",
+   "数字化转型",
+   "數位轉型",
+   "数字化",
+   "デジタル化",
+   "디지털 전환",
+   "transformation numérique",
+   "transformación digital",
+   "digitale transformation",
+   "digitalisierung",
+   "цифровая трансформация",
+   "цифровизация",
+   "transformasi digital",
+   "transformação digital",
+   "التحول الرقمي"
+  ],
+  "tri-tue-nhan-tao": [
+   "trí tuệ nhân tạo",
+   "ai",
+   "a.i.",
+   "artificial intelligence",
+   "chatgpt",
+   "chat gpt",
+   "generative ai",
+   "ai tạo sinh",
+   "machine learning",
+   "học máy",
+   "人工智能",
+   "人工智慧",
+   "人工知能",
+   "인공지능",
+   "intelligence artificielle",
+   "inteligencia artificial",
+   "künstliche intelligenz",
+   "искусственный интеллект",
+   "ии",
+   "ปัญญาประดิษฐ์",
+   "kecerdasan buatan",
+   "inteligência artificial",
+   "الذكاء الاصطناعي",
+   "कृत्रिम बुद्धिमत्ता"
+  ],
+  "van-hoa-doc": [
+   "văn hóa đọc",
+   "thói quen đọc",
+   "đọc sách",
+   "reading culture",
+   "reading habits",
+   "reading habit",
+   "阅读文化",
+   "閱讀文化",
+   "読書文化",
+   "読書",
+   "독서 문화",
+   "독서",
+   "culture de la lecture",
+   "lecture",
+   "cultura lectora",
+   "lectura",
+   "lesekultur",
+   "lesen",
+   "культура чтения",
+   "чтение",
+   "budaya membaca",
+   "cultura de leitura",
+   "leitura",
+   "ثقافة القراءة",
+   "القراءة"
+  ],
+  "thu-vien-so": [
+   "thư viện số",
+   "thư viện điện tử",
+   "digital library",
+   "e-library",
+   "elibrary",
+   "online library",
+   "数字图书馆",
+   "數位圖書館",
+   "電子図書館",
+   "デジタル図書館",
+   "디지털 도서관",
+   "전자도서관",
+   "bibliothèque numérique",
+   "biblioteca digital",
+   "digitale bibliothek",
+   "цифровая библиотека",
+   "электронная библиотека",
+   "perpustakaan digital",
+   "المكتبة الرقمية"
+  ],
+  "thu-vien": [
+   "thư viện",
+   "library",
+   "libraries",
+   "图书馆",
+   "圖書館",
+   "図書館",
+   "도서관",
+   "bibliothèque",
+   "biblioteca",
+   "bibliothek",
+   "библиотека",
+   "ห้องสมุด",
+   "perpustakaan",
+   "المكتبة",
+   "पुस्तकालय"
+  ],
+  "doc-gia": [
+   "độc giả",
+   "bạn đọc",
+   "người đọc",
+   "reader",
+   "readers",
+   "读者",
+   "讀者",
+   "読者",
+   "독자",
+   "lecteur",
+   "lecteurs",
+   "lector",
+   "lectores",
+   "leser",
+   "читатель",
+   "читатели",
+   "pembaca",
+   "leitor",
+   "leitores",
+   "القراء",
+   "पाठक"
+  ],
+  "tac-gia": [
+   "tác giả",
+   "nhà văn",
+   "author",
+   "authors",
+   "writer",
+   "writers",
+   "作者",
+   "作家",
+   "著者",
+   "저자",
+   "작가",
+   "auteur",
+   "auteurs",
+   "autor",
+   "autores",
+   "автор",
+   "писатель",
+   "penulis",
+   "المؤلف",
+   "लेखक"
+  ],
+  "thi-truong-sach": [
+   "thị trường sách",
+   "thị trường xuất bản",
+   "book market",
+   "publishing market",
+   "book industry",
+   "publishing industry",
+   "图书市场",
+   "出版市场",
+   "書籍市場",
+   "出版市場",
+   "도서 시장",
+   "출판 시장",
+   "marché du livre",
+   "mercado del libro",
+   "buchmarkt",
+   "книжный рынок",
+   "pasar buku",
+   "mercado editorial",
+   "سوق الكتب"
+  ],
+  "nen-tang-so": [
+   "nền tảng số",
+   "nền tảng",
+   "platform",
+   "platforms",
+   "平台",
+   "プラットフォーム",
+   "플랫폼",
+   "plateforme",
+   "plataforma",
+   "plattform",
+   "платформа",
+   "แพลตฟอร์ม",
+   "المنصة"
+  ],
+  "ung-dung-doc-sach": [
+   "ứng dụng đọc sách",
+   "ứng dụng sách nói",
+   "app đọc sách",
+   "ứng dụng sách",
+   "app sách",
+   "ứng dụng",
+   "reading app",
+   "reading apps",
+   "book app",
+   "app",
+   "apps",
+   "e-reader",
+   "阅读应用",
+   "阅读app",
+   "閱讀app",
+   "読書アプリ",
+   "電子書籍アプリ",
+   "アプリ",
+   "독서 앱",
+   "전자책 앱",
+   "앱",
+   "application de lecture",
+   "aplicación de lectura",
+   "lese-app",
+   "приложение для чтения",
+   "приложение",
+   "aplikasi membaca",
+   "aplikasi",
+   "aplicativo de leitura",
+   "تطبيق القراءة",
+   "تطبيق"
+  ],
+  "thuong-mai-dien-tu": [
+   "thương mại điện tử",
+   "tmđt",
+   "e-commerce",
+   "ecommerce",
+   "online store",
+   "sàn thương mại",
+   "电子商务",
+   "電商",
+   "電子商取引",
+   "전자상거래",
+   "commerce électronique",
+   "comercio electrónico",
+   "электронная коммерция",
+   "e-dagang",
+   "comércio eletrônico",
+   "التجارة الإلكترونية"
+  ],
+  "tu-xuat-ban": [
+   "tự xuất bản",
+   "self publishing",
+   "self-publishing",
+   "self publish",
+   "indie publishing",
+   "自助出版",
+   "自費出版",
+   "セルフパブリッシング",
+   "자가 출판",
+   "autoédition",
+   "autopublicación",
+   "selfpublishing",
+   "selbstverlag",
+   "самиздат",
+   "penerbitan mandiri",
+   "autopublicação",
+   "النشر الذاتي"
+  ],
+  "hoi-sach": [
+   "hội sách",
+   "hội chợ sách",
+   "ngày sách",
+   "book fair",
+   "book festival",
+   "书展",
+   "書展",
+   "ブックフェア",
+   "도서전",
+   "salon du livre",
+   "foire du livre",
+   "feria del libro",
+   "buchmesse",
+   "книжная ярмарка",
+   "pameran buku",
+   "pesta buku",
+   "feira do livro",
+   "معرض الكتاب",
+   "पुस्तक मेला"
+  ],
+  "hoc-lieu-so": [
+   "học liệu số",
+   "học liệu điện tử",
+   "học liệu",
+   "e-learning",
+   "elearning",
+   "learning materials",
+   "digital textbooks",
+   "数字教材",
+   "数字学习资源",
+   "デジタル教材",
+   "디지털 교과서",
+   "ressources pédagogiques",
+   "material didáctico",
+   "lernmaterialien",
+   "bahan ajar"
+  ],
+  "sach-giao-khoa": [
+   "sách giáo khoa",
+   "sgk",
+   "giáo trình",
+   "textbook",
+   "textbooks",
+   "教科书",
+   "教科書",
+   "교과서",
+   "manuel scolaire",
+   "libro de texto",
+   "schulbuch",
+   "учебник",
+   "buku pelajaran",
+   "buku teks",
+   "livro didático",
+   "الكتاب المدرسي",
+   "पाठ्यपुस्तक"
+  ],
+  "giao-duc": [
+   "giáo dục",
+   "education",
+   "教育",
+   "교육",
+   "éducation",
+   "educación",
+   "bildung",
+   "образование",
+   "pendidikan",
+   "educação",
+   "التعليم",
+   "शिक्षा"
+  ],
+  "cong-nghe": [
+   "công nghệ",
+   "technology",
+   "tech",
+   "技术",
+   "技術",
+   "テクノロジー",
+   "기술",
+   "technologie",
+   "tecnología",
+   "технологии",
+   "teknologi",
+   "tecnologia",
+   "التكنولوجيا",
+   "प्रौद्योगिकी"
+  ],
+  "truyen-thong": [
+   "truyền thông",
+   "media",
+   "communication",
+   "传媒",
+   "媒体",
+   "メディア",
+   "미디어",
+   "médias",
+   "medios",
+   "medien",
+   "медиа"
+  ],
+  "in-an": [
+   "in ấn",
+   "nhà in",
+   "printing",
+   "印刷",
+   "인쇄",
+   "imprimerie",
+   "impresión",
+   "druck",
+   "полиграфия",
+   "percetakan"
+  ],
+  "podcast": [
+   "podcast",
+   "podcasts",
+   "播客",
+   "ポッドキャスト",
+   "팟캐스트",
+   "pódcast",
+   "подкаст"
+  ],
+  "video": [
+   "video",
+   "videos",
+   "clip",
+   "视频",
+   "影片",
+   "動画",
+   "ビデオ",
+   "동영상",
+   "비디오",
+   "vidéo",
+   "vídeo",
+   "видео",
+   "วิดีโอ",
+   "فيديو",
+   "वीडियो"
+  ],
+  "phong-su": [
+   "phóng sự",
+   "phóng sự ngắn",
+   "reportage",
+   "report",
+   "documentary",
+   "phim tài liệu",
+   "报道",
+   "報導",
+   "ルポ",
+   "르포",
+   "reportaje",
+   "репортаж",
+   "liputan",
+   "reportagem"
+  ],
+  "photo-story": [
+   "photo story",
+   "photostory",
+   "câu chuyện ảnh",
+   "phóng sự ảnh",
+   "bài ảnh",
+   "photo",
+   "photos",
+   "图片",
+   "照片",
+   "写真",
+   "사진",
+   "fotos",
+   "фото",
+   "foto"
+  ],
+  "viet-nam": [
+   "việt nam",
+   "vietnam",
+   "vietnamese",
+   "vn",
+   "越南",
+   "ベトナム",
+   "베트남",
+   "vietnã",
+   "вьетнам",
+   "เวียดนาม",
+   "فيتنام",
+   "वियतनाम"
+  ]
+ },
+ "phan_biet_hoa": {
+  "tri-tue-nhan-tao": [
+   "AI"
+  ],
+  "chuyen-doi-so": [
+   "CĐS"
+  ],
+  "viet-nam": [
+   "VN"
+  ]
+ },
+ "thuc_the": [
+  {
+   "id": "nxb-ctqg",
+   "ten": "NXB Chính trị quốc gia Sự thật",
+   "loai": "nxb",
+   "bi_danh": [
+    "chính trị quốc gia sự thật",
+    "nxb chính trị quốc gia",
+    "nhà xuất bản chính trị quốc gia",
+    "nxb ctqg",
+    "ctqg"
+   ]
+  },
+  {
+   "id": "nxb-gdvn",
+   "ten": "NXB Giáo dục Việt Nam",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb giáo dục việt nam",
+    "nhà xuất bản giáo dục việt nam",
+    "nxb giáo dục",
+    "nhà xuất bản giáo dục",
+    "nxbgdvn",
+    "nxb gdvn",
+    "nxbgd"
+   ]
+  },
+  {
+   "id": "nxb-tre",
+   "ten": "NXB Trẻ",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb trẻ",
+    "nhà xuất bản trẻ",
+    "nxbtre"
+   ]
+  },
+  {
+   "id": "nxb-kim-dong",
+   "ten": "NXB Kim Đồng",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb kim đồng",
+    "nhà xuất bản kim đồng",
+    "kim đồng"
+   ]
+  },
+  {
+   "id": "nxb-khcn",
+   "ten": "NXB Khoa học - Công nghệ",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb khoa học - công nghệ",
+    "nhà xuất bản khoa học - công nghệ",
+    "nxb khoa học công nghệ"
+   ]
+  },
+  {
+   "id": "nxb-tong-hop",
+   "ten": "NXB Tổng hợp Thành phố Hồ Chí Minh",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb tổng hợp",
+    "nhà xuất bản tổng hợp",
+    "tổng hợp thành phố hồ chí minh",
+    "tổng hợp tp.hcm",
+    "tổng hợp tp hcm"
+   ]
+  },
+  {
+   "id": "nxb-phu-nu",
+   "ten": "NXB Phụ nữ Việt Nam",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb phụ nữ",
+    "nhà xuất bản phụ nữ"
+   ]
+  },
+  {
+   "id": "nxb-hong-duc",
+   "ten": "NXB Hồng Đức",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb hồng đức",
+    "nhà xuất bản hồng đức"
+   ]
+  },
+  {
+   "id": "nxb-lao-dong",
+   "ten": "NXB Lao động",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb lao động",
+    "nhà xuất bản lao động"
+   ]
+  },
+  {
+   "id": "nxb-hoi-nha-van",
+   "ten": "NXB Hội Nhà văn",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb hội nhà văn",
+    "nhà xuất bản hội nhà văn"
+   ]
+  },
+  {
+   "id": "nxb-my-thuat",
+   "ten": "NXB Mỹ thuật",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb mỹ thuật",
+    "nhà xuất bản mỹ thuật"
+   ]
+  },
+  {
+   "id": "nxb-san-khau",
+   "ten": "NXB Sân khấu",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb sân khấu",
+    "nhà xuất bản sân khấu"
+   ]
+  },
+  {
+   "id": "nxb-tri-thuc",
+   "ten": "NXB Tri thức",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb tri thức",
+    "nhà xuất bản tri thức"
+   ]
+  },
+  {
+   "id": "nxb-dan-tri",
+   "ten": "NXB Dân trí",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb dân trí",
+    "nhà xuất bản dân trí"
+   ]
+  },
+  {
+   "id": "nxb-thanh-nien",
+   "ten": "NXB Thanh niên",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb thanh niên",
+    "nhà xuất bản thanh niên"
+   ]
+  },
+  {
+   "id": "nxb-cong-thuong",
+   "ten": "NXB Công Thương",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb công thương",
+    "nhà xuất bản công thương"
+   ]
+  },
+  {
+   "id": "nxb-llct",
+   "ten": "NXB Lý luận chính trị",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb lý luận chính trị",
+    "nhà xuất bản lý luận chính trị"
+   ]
+  },
+  {
+   "id": "nxb-van-hoc",
+   "ten": "NXB Văn học",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb văn học",
+    "nhà xuất bản văn học"
+   ]
+  },
+  {
+   "id": "nxb-ttt",
+   "ten": "NXB Thông tin và Truyền thông",
+   "loai": "nxb",
+   "bi_danh": [
+    "nxb thông tin và truyền thông",
+    "nhà xuất bản thông tin và truyền thông"
+   ]
+  },
+  {
+   "id": "thai-ha-books",
+   "ten": "Thái Hà Books",
+   "loai": "nxb",
+   "nhom": "Đơn vị làm sách",
+   "bi_danh": [
+    "thái hà books",
+    "thái hà book",
+    "thai ha books",
+    "thái hà"
+   ]
+  },
+  {
+   "id": "alpha-books",
+   "ten": "Alpha Books",
+   "loai": "nxb",
+   "nhom": "Đơn vị làm sách",
+   "bi_danh": [
+    "alpha books",
+    "alphabooks"
+   ]
+  },
+  {
+   "id": "nha-nam",
+   "ten": "Nhã Nam",
+   "loai": "nxb",
+   "nhom": "Đơn vị làm sách",
+   "bi_danh": [
+    "nhã nam",
+    "nha nam books"
+   ]
+  },
+  {
+   "id": "first-news",
+   "ten": "First News – Trí Việt",
+   "loai": "nxb",
+   "nhom": "Đơn vị làm sách",
+   "bi_danh": [
+    "first news",
+    "firstnews",
+    "trí việt"
+   ]
+  },
+  {
+   "id": "omega-plus",
+   "ten": "Omega Plus",
+   "loai": "nxb",
+   "nhom": "Đơn vị làm sách",
+   "bi_danh": [
+    "omega plus",
+    "omega+",
+    "omega"
+   ]
+  },
+  {
+   "id": "dinh-ti",
+   "ten": "Đinh Tị Books",
+   "loai": "nxb",
+   "nhom": "Đơn vị làm sách",
+   "bi_danh": [
+    "đinh tị"
+   ]
+  },
+  {
+   "id": "saigon-books",
+   "ten": "Saigon Books",
+   "loai": "nxb",
+   "nhom": "Đơn vị làm sách",
+   "bi_danh": [
+    "saigon books",
+    "sài gòn books"
+   ]
+  },
+  {
+   "id": "waka",
+   "ten": "Waka",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "waka",
+    "wakaa",
+    "waka.vn"
+   ]
+  },
+  {
+   "id": "fonos",
+   "ten": "Fonos",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "fonos",
+    "fonnos",
+    "phonos",
+    "fonos.vn"
+   ]
+  },
+  {
+   "id": "voiz-fm",
+   "ten": "Voiz FM",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "voiz fm",
+    "voiz",
+    "voizfm",
+    "voice fm"
+   ]
+  },
+  {
+   "id": "vilib",
+   "ten": "ViLIB – Thư viện số Việt Nam",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "vilib",
+    "vi lib",
+    "thư viện số việt nam"
+   ]
+  },
+  {
+   "id": "amazon-kdp",
+   "ten": "Amazon Kindle Direct Publishing (KDP)",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "amazon kdp",
+    "kindle direct publishing",
+    "kdp",
+    "kindle",
+    "amazon kindle",
+    "amazon"
+   ]
+  },
+  {
+   "id": "ebook365",
+   "ten": "Ebook365 (Book365)",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "ebook365",
+    "ebook 365",
+    "book365",
+    "book 365",
+    "e-book 365",
+    "e book 365",
+    "ebook365.vn"
+   ]
+  },
+  {
+   "id": "fahasa",
+   "ten": "Fahasa",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "fahasa",
+    "fahasha",
+    "fahasa.com"
+   ]
+  },
+  {
+   "id": "tiki",
+   "ten": "Tiki",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "tiki"
+   ]
+  },
+  {
+   "id": "shopee",
+   "ten": "Shopee",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "shopee",
+    "shoppe"
+   ]
+  },
+  {
+   "id": "lazada",
+   "ten": "Lazada",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "lazada"
+   ]
+  },
+  {
+   "id": "tiktok",
+   "ten": "TikTok (BookTok)",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "tiktok",
+    "tik tok",
+    "booktok",
+    "book tok"
+   ]
+  },
+  {
+   "id": "youtube",
+   "ten": "YouTube",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "youtube",
+    "you tube"
+   ]
+  },
+  {
+   "id": "audible",
+   "ten": "Audible",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "audible"
+   ]
+  },
+  {
+   "id": "spotify",
+   "ten": "Spotify",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "spotify"
+   ]
+  },
+  {
+   "id": "google-play",
+   "ten": "Google Play Sách",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "google play books",
+    "google play sách",
+    "google play"
+   ]
+  },
+  {
+   "id": "google-books",
+   "ten": "Google Books",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "google books",
+    "google sách"
+   ]
+  },
+  {
+   "id": "apple-books",
+   "ten": "Apple Books",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "apple books"
+   ]
+  },
+  {
+   "id": "wattpad",
+   "ten": "Wattpad",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "wattpad"
+   ]
+  },
+  {
+   "id": "storytel",
+   "ten": "Storytel",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "storytel"
+   ]
+  },
+  {
+   "id": "vtvgo",
+   "ten": "VTVgo",
+   "loai": "nen-tang",
+   "bi_danh": [
+    "vtvgo",
+    "vtv go"
+   ]
+  }
+ ],
+ "tu_thuong": {
+  "protection": "bao ve",
+  "protect": "bao ve",
+  "protecting": "bao ve",
+  "protección": "bao ve",
+  "proteção": "bao ve",
+  "schutz": "bao ve",
+  "защита": "bao ve",
+  "perlindungan": "bao ve",
+  "保护": "bao ve",
+  "保護": "bao ve",
+  "보호": "bao ve",
+  "law": "luat",
+  "laws": "luat",
+  "loi": "luat",
+  "ley": "luat",
+  "lei": "luat",
+  "gesetz": "luat",
+  "закон": "luat",
+  "法律": "luat",
+  "법률": "luat",
+  "undang-undang": "luat",
+  "legal": "phap ly",
+  "regulation": "quy dinh",
+  "regulations": "quy dinh",
+  "rules": "quy dinh",
+  "decree": "nghi dinh",
+  "directive": "chi thi",
+  "policy": "chinh sach",
+  "policies": "chinh sach",
+  "management": "quan ly",
+  "state management": "quan ly nha nuoc",
+  "market": "thi truong",
+  "marché": "thi truong",
+  "mercado": "thi truong",
+  "markt": "thi truong",
+  "рынок": "thi truong",
+  "市场": "thi truong",
+  "市場": "thi truong",
+  "시장": "thi truong",
+  "trend": "xu huong",
+  "trends": "xu huong",
+  "challenge": "thach thuc",
+  "challenges": "thach thuc",
+  "solution": "giai phap",
+  "solutions": "giai phap",
+  "opportunity": "co hoi",
+  "opportunities": "co hoi",
+  "future": "tuong lai",
+  "student": "sinh vien",
+  "students": "sinh vien",
+  "young": "tre",
+  "youth": "gioi tre",
+  "young people": "gioi tre",
+  "children": "thieu nhi",
+  "kids": "thieu nhi",
+  "teacher": "giao vien",
+  "teachers": "giao vien",
+  "lecturer": "giang vien",
+  "school": "truong hoc",
+  "schools": "truong hoc",
+  "university": "dai hoc",
+  "development": "phat trien",
+  "develop": "phat trien",
+  "growth": "tang truong",
+  "data": "du lieu",
+  "standard": "tieu chuan",
+  "standards": "tieu chuan",
+  "identifier": "dinh danh",
+  "international": "quoc te",
+  "global": "toan cau",
+  "world": "the gioi",
+  "cross-border": "xuyen bien gioi",
+  "revenue": "doanh thu",
+  "business model": "mo hinh kinh doanh",
+  "business": "kinh doanh",
+  "cooperation": "hop tac",
+  "partnership": "hop tac",
+  "linkage": "lien ket",
+  "connection": "lien ket",
+  "network": "mang luoi",
+  "networks": "mang luoi",
+  "human resources": "nhan luc",
+  "workforce": "nhan luc",
+  "training": "dao tao",
+  "news": "tin tuc",
+  "violation": "vi pham",
+  "violations": "vi pham",
+  "fake": "gia",
+  "penalty": "xu phat",
+  "fine": "xu phat",
+  "phone": "dien thoai",
+  "mobile": "di dong",
+  "smartphone": "dien thoai",
+  "online": "truc tuyen",
+  "internet": "internet",
+  "history": "lich su",
+  "timeline": "dong thoi gian",
+  "interview": "phong van",
+  "culture": "van hoa",
+  "industry": "nganh",
+  "journalism": "bao chi",
+  "press": "bao chi",
+  "listen": "nghe",
+  "listening": "nghe",
+  "read": "doc",
+  "reading": "doc",
+  "write": "viet",
+  "print": "in",
+  "local": "dia phuong",
+  "identity": "ban sac",
+  "quality": "chat luong",
+  "ethics": "dao duc",
+  "experience": "trai nghiem"
+ },
+ "bo_qua": [
+  "la",
+  "gi",
+  "cua",
+  "va",
+  "cac",
+  "nhung",
+  "the",
+  "nao",
+  "co",
+  "khong",
+  "cho",
+  "voi",
+  "ve",
+  "mot",
+  "nhu",
+  "trong",
+  "tren",
+  "duoc",
+  "toi",
+  "minh",
+  "muon",
+  "can",
+  "tim",
+  "kiem",
+  "o",
+  "dau",
+  "lam",
+  "hay",
+  "nay",
+  "do",
+  "khi",
+  "ra",
+  "den",
+  "theo",
+  "neu",
+  "giup",
+  "xin",
+  "nhat",
+  "thi",
+  "se",
+  "da",
+  "bi",
+  "roi",
+  "vay",
+  "a",
+  "nhe",
+  "oi",
+  "em",
+  "ban nao",
+  "giai thich",
+  "cho biet",
+  "hien nay",
+  "hon",
+  "rat",
+  "sao",
+  "and",
+  "are",
+  "about",
+  "at",
+  "be",
+  "by",
+  "can",
+  "do",
+  "does",
+  "find",
+  "for",
+  "from",
+  "how",
+  "i",
+  "in",
+  "into",
+  "is",
+  "it",
+  "me",
+  "my",
+  "of",
+  "on",
+  "or",
+  "please",
+  "show",
+  "that",
+  "the",
+  "to",
+  "want",
+  "what",
+  "where",
+  "which",
+  "who",
+  "why",
+  "with",
+  "you",
+  "le",
+  "les",
+  "des",
+  "du",
+  "un",
+  "une",
+  "et",
+  "en",
+  "dans",
+  "pour",
+  "sur",
+  "el",
+  "los",
+  "las",
+  "del",
+  "y",
+  "por",
+  "der",
+  "die",
+  "das",
+  "und",
+  "im",
+  "mit",
+  "von",
+  "zu",
+  "di",
+  "dan",
+  "yang",
+  "untuk",
+  "dalam",
+  "o",
+  "os",
+  "as",
+  "do",
+  "da",
+  "dos",
+  "das",
+  "em",
+  "para",
+  "и",
+  "в",
+  "на",
+  "о",
+  "для",
+  "по"
+ ],
+ "y_dinh": [
+  {
+   "id": "sach",
+   "nhan": "Tìm sách",
+   "loai": [
+    "sach"
+   ],
+   "mau": [
+    "tim sach",
+    "sach chuyen nganh",
+    "giao trinh",
+    "dau sach",
+    "cuon sach",
+    "goi y sach",
+    "sach hay",
+    "nen doc",
+    "doc gi",
+    "sach ve",
+    "sach nao",
+    "book recommendation",
+    "books about",
+    "recommend a book",
+    "recommend books"
+   ]
+  },
+  {
+   "id": "nxb",
+   "nhan": "Tìm nhà xuất bản",
+   "loai": [
+    "nxb"
+   ],
+   "mau": [
+    "nxb",
+    "nha xuat ban",
+    "publisher",
+    "publishing house",
+    "don vi lam sach"
+   ]
+  },
+  {
+   "id": "nen-tang",
+   "nhan": "Tìm nền tảng phát hành",
+   "loai": [
+    "nen-tang"
+   ],
+   "mau": [
+    "nen tang",
+    "ung dung",
+    "app",
+    "o dau",
+    "dien thoai",
+    "mua sach",
+    "nghe sach",
+    "doc sach online",
+    "doc sach tren",
+    "doc o dau",
+    "platform",
+    "where to read",
+    "where can i",
+    "website nao"
+   ]
+  },
+  {
+   "id": "phap-ly",
+   "nhan": "Tìm quy định pháp luật",
+   "loai": [
+    "phap-ly"
+   ],
+   "mau": [
+    "luat",
+    "nghi dinh",
+    "thong tu",
+    "quy dinh",
+    "chi thi",
+    "phap ly",
+    "phap luat",
+    "xu phat",
+    "giay phep",
+    "luu chieu",
+    "van ban",
+    "law",
+    "regulation",
+    "decree",
+    "legal"
+   ]
+  },
+  {
+   "id": "huong-dan",
+   "nhan": "Tìm hướng dẫn nghiệp vụ",
+   "loai": [],
+   "mau": [
+    "lam the nao",
+    "lam sao",
+    "cach nao",
+    "cach de",
+    "quy trinh",
+    "cac buoc",
+    "huong dan",
+    "how to",
+    "how do",
+    "how can",
+    "steps",
+    "process",
+    "workflow"
+   ],
+   "tu_tieu_de": [
+    "quy trinh",
+    "hanh trinh",
+    "cach",
+    "huong dan",
+    "di qua nhung dau",
+    "can lam",
+    "chuan"
+   ]
+  },
+  {
+   "id": "multimedia",
+   "nhan": "Tìm video, nội dung đa phương tiện",
+   "loai": [
+    "mm"
+   ],
+   "mau": [
+    "video",
+    "phong su",
+    "clip",
+    "podcast",
+    "photo",
+    "hinh anh",
+    "infographic",
+    "quiz",
+    "trac nghiem",
+    "multimedia",
+    "da phuong tien",
+    "xem phim",
+    "watch"
+   ]
+  },
+  {
+   "id": "chuyen-sau",
+   "nhan": "Tìm bài viết chuyên sâu",
+   "loai": [
+    "tin"
+   ],
+   "mau": [
+    "phan tich",
+    "chuyen sau",
+    "goc nhin",
+    "binh luan",
+    "danh gia",
+    "thuc trang",
+    "xu huong",
+    "giai phap",
+    "thach thuc",
+    "analysis",
+    "in depth",
+    "insight"
+   ]
+  },
+  {
+   "id": "chuyen-muc",
+   "nhan": "Điều hướng đến chuyên mục",
+   "loai": [
+    "trang"
+   ],
+   "mau": [
+    "chuyen muc",
+    "trang chu",
+    "tin tuc",
+    "mang luoi lien ket",
+    "mang luoi",
+    "tieu diem",
+    "goc nhin",
+    "phap ly",
+    "multimedia",
+    "chung toi",
+    "lien he",
+    "thu vien tuong tac",
+    "ve chung toi",
+    "ban bien tap"
+   ]
+  }
+ ]
+}

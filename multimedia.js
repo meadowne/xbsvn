@@ -4,9 +4,18 @@
    3. Nút ▶ trên thẻ video: phát ngay tại chỗ (khung Google Drive, hoặc đoạn trích mp4 của web).
    4. Photo story: xem toàn màn hình kiểu "story" – ảnh tự chuyển sau 5 giây, chạm/bấm hai bên hoặc phím ← → để lướt,
       Esc để đóng, rê chuột hoặc giữ ngón tay để dừng.
-   5. Mini quiz: 7 câu, chọn đáp án là biết đúng/sai kèm giải thích và bài nguồn; cuối cùng chấm điểm, lưu điểm cao nhất. */
+   5. Mini quiz: 7 câu, chọn đáp án là biết đúng/sai kèm giải thích và bài nguồn; cuối cùng chấm điểm, lưu điểm cao nhất.
+   6. (13/12) Khối giới thiệu Thư viện tương tác: chữ và ảnh xem trước hiện dần khi cuộn tới (bỏ qua khi giảm chuyển động). */
 (() => {
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+
+  /* 6. hiện dần khối Thư viện tương tác */
+  const lib = $('.mxlib');
+  if (lib && !calm && 'IntersectionObserver' in window) {
+    lib.classList.add('rv');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { lib.classList.add('in'); io.disconnect(); } }), { threshold: .18 });
+    io.observe(lib);
+  }
 
   /* 1. video nền */
   const bg = $('[data-bg]'), btn = $('[data-bg-toggle]');

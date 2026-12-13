@@ -12,8 +12,39 @@ function toast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => box.classList.remove('on'), 3200);
 }
-/* Nút chờ bổ sung: tìm kiếm, ngôn ngữ, mạng xã hội, Chatbox AI */
+/* Nút chờ bổ sung (mạng xã hội…) */
 $$('[data-soon]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toast(b.dataset.soon); }));
+
+/* Tìm kiếm thông minh + đa ngôn ngữ (yêu cầu 13/12): mô-đun chỉ được tải khi cần, trang mở không chậm thêm.
+   – Kính lúp hoặc Ctrl/⌘ + K → smart-search.js + search.css (cửa sổ tìm kiếm).
+   – Quả địa cầu → i18n.js + language.css (bảng chọn 16 ngôn ngữ). Đã chọn ngôn ngữ khác tiếng Việt (lưu ở máy người xem,
+     khóa xbs-lang) thì mọi trang tự tải i18n.js để dịch, giữ ngôn ngữ khi chuyển trang hoặc tải lại. */
+const napJs = src => (napJs.c = napJs.c || {})[src] || (napJs.c[src] = new Promise((ok, loi) => {
+  const s = document.createElement('script'); s.src = src; s.onload = ok;
+  s.onerror = () => { delete napJs.c[src]; s.remove(); loi(new Error(src)); };
+  document.head.appendChild(s);
+}));
+const napCss = href => { if (!document.querySelector(`link[href="${href}"]`)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); } };
+const moTimKiem = from => {
+  napCss('search.css');
+  napJs('smart-search.js').then(() => window.xbsSearch.open(from)).catch(() => toast('Chưa tải được công cụ tìm kiếm. Kiểm tra kết nối mạng rồi thử lại.'));
+};
+$$('[data-search]').forEach(b => {
+  b.addEventListener('click', e => { e.preventDefault(); moTimKiem(b); });
+  b.addEventListener('pointerenter', () => { napCss('search.css'); napJs('smart-search.js').catch(() => {}); }, { once: true });
+});
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); moTimKiem(document.activeElement); }
+});
+const moNgonNgu = b => {
+  napCss('language.css');
+  napJs('i18n.js').then(() => window.xbsI18n.openPicker(b)).catch(() => toast('Chưa tải được bảng chọn ngôn ngữ. Kiểm tra kết nối mạng rồi thử lại.'));
+};
+$$('[data-lang]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); moNgonNgu(b); }));
+try {
+  const L = localStorage.getItem('xbs-lang');
+  if (L && L !== 'vi') { napCss('language.css'); napJs('i18n.js').catch(() => {}); }
+} catch (e) { /* trình duyệt chặn lưu trữ: giữ tiếng Việt */ }
 
 /* Logo nền tảng: có tệp thì thay biểu tượng, chưa có thì giữ biểu tượng */
 $$('.plat .art img').forEach(img => {
@@ -126,8 +157,9 @@ $$('.reel').forEach(reel => {
     video.controls = true;
     video.playsInline = true;
     const kids = [...reel.childNodes];
-    video.addEventListener('error', () => { reel.replaceChildren(...kids); toast('Chưa tải được video. Kiểm tra lại tệp ' + file); });
+    video.addEventListener('error', () => { reel.replaceChildren(...kids); reel.classList.remove('on'); toast('Chưa tải được video. Kiểm tra lại tệp ' + file); });
     reel.replaceChildren(video);
+    reel.classList.add('on');   /* khung ảnh (.reelshot, 13/12): bỏ lớp tối phủ ảnh khi đang phát */
     video.play().catch(() => {});
   });
 });
@@ -343,11 +375,16 @@ if (chat) {
   $$('[data-chat]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); chat.hidden ? open(b) : close(); }));
   $('[data-chat-close]', chat).addEventListener('click', close);
   chat.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  /* 13/12: ô tìm kiếm gửi câu đang gõ sang trợ lý ("Hỏi trợ lý AI: …") */
+  window.xbsChat = { ask: (q, from) => { open(from); if (q && q.trim()) ask(q.trim()); } };
 }
 
-/* Video giới thiệu ở trang chủ (yêu cầu 8/12): tự phát MỘT lần khi vào web (tắt tiếng theo quy định trình duyệt) rồi dừng
-   cho đỡ rối mắt. Không dùng thanh điều khiển dài của trình duyệt: khi đang phát chỉ có 2 nút nhỏ (tạm dừng/phát, bật/tắt
-   tiếng); phát xong (hoặc trình duyệt chặn tự phát) thì hiện nút lớn "Xem lại" / "Xem video" ở giữa. */
+/* Video giới thiệu ở trang chủ (yêu cầu 8/12): tự phát MỘT lần khi vào web rồi dừng cho đỡ rối mắt. Không dùng thanh điều
+   khiển dài của trình duyệt: khi đang phát chỉ có 2 nút nhỏ (tạm dừng/phát, bật/tắt tiếng); phát xong (hoặc trình duyệt chặn
+   tự phát) thì hiện nút lớn "Xem lại" / "Xem video" ở giữa.
+   Yêu cầu 13/12 "mới vào là có tiếng": trước hết thử phát CÓ TIẾNG. Chrome, Safari, nhất là iPhone, chặn video tự phát có tiếng
+   khi người xem chưa bấm/chạm vào trang (quy định của trình duyệt) → khi bị chặn thì phát không tiếng, nút loa đổi thành
+   "Bấm để bật tiếng" (nháy nhẹ) và tiếng tự bật ở lần chạm/bấm/gõ phím đầu tiên vào trang. Người xem tự tắt tiếng thì giữ nguyên. */
 $$('.reel[data-autoplay]').forEach(reel => {
   let started = false;
   const svgIc = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -362,36 +399,59 @@ $$('.reel[data-autoplay]').forEach(reel => {
     if (started || !$('.playline', reel)) return; started = true;
     const video = document.createElement('video');
     video.src = reel.dataset.video;
-    video.muted = true; video.autoplay = true; video.playsInline = true; video.preload = 'auto';
+    video.muted = false; video.autoplay = true; video.playsInline = true; video.preload = 'auto';
+    let hint = false, userMuted = false;   /* hint: đang phát không tiếng vì trình duyệt chặn; userMuted: người xem tự tắt tiếng */
     const bar = document.createElement('div'); bar.className = 'vctl';
-    const pp = btn('vbtn', 'Tạm dừng video'), snd = btn('vbtn', 'Bật tiếng');
+    const pp = btn('vbtn', 'Tạm dừng video'), snd = btn('vbtn', 'Tắt tiếng');
     bar.append(pp, snd);
     const again = btn('vagain', 'Xem lại video'); again.hidden = true;
     const kids = [...reel.childNodes];
     const draw = () => {
       pp.innerHTML = svgIc(video.paused ? IC.play : IC.pause);
       pp.setAttribute('aria-label', video.paused ? 'Phát video' : 'Tạm dừng video'); pp.title = pp.getAttribute('aria-label');
-      snd.innerHTML = svgIc(video.muted ? IC.mute : IC.sound);
+      const goi = hint && video.muted;
+      snd.classList.toggle('vsnd-hint', goi);
+      snd.innerHTML = svgIc(video.muted ? IC.mute : IC.sound) + (goi ? '<span>Bấm để bật tiếng</span>' : '');
       snd.setAttribute('aria-label', video.muted ? 'Bật tiếng' : 'Tắt tiếng'); snd.title = snd.getAttribute('aria-label');
     };
     const showAgain = text => {
       again.innerHTML = `<span class="pill">${svgIc(IC.play)}</span><span>${text}</span>`;
       again.setAttribute('aria-label', text); again.hidden = false; reel.classList.add('ended');
     };
+    /* bật tiếng ở thao tác đầu tiên: chỉ khi trình duyệt coi đó là thao tác thật (bấm, chạm, gõ phím – không tính cuộn),
+       nếu không trình duyệt sẽ tự dừng video khi bỏ tắt tiếng */
+    const EV = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+    const tryUnmute = () => {
+      if (userMuted || !video.muted) return true;
+      if (navigator.userActivation && !navigator.userActivation.isActive) return false;
+      const dangPhat = !video.paused;
+      video.muted = false;
+      if (dangPhat && video.paused) { video.muted = true; video.play().catch(() => {}); return false; }
+      hint = false; draw(); return true;
+    };
+    const onFirst = e => { if (snd.contains(e.target)) return; if (tryUnmute()) off(); };
+    const off = () => EV.forEach(t => document.removeEventListener(t, onFirst, true));
     pp.addEventListener('click', () => { video.paused ? video.play().catch(() => {}) : video.pause(); });
-    snd.addEventListener('click', () => { video.muted = !video.muted; draw(); });
+    snd.addEventListener('click', () => { video.muted = !video.muted; userMuted = video.muted; hint = false; off(); draw(); });
     again.addEventListener('click', () => {
       if (video.ended) video.currentTime = 0;
+      if (!userMuted) { video.muted = false; hint = false; off(); }
       again.hidden = true; reel.classList.remove('ended');
       video.play().catch(() => {});
     });
     video.addEventListener('play', () => { again.hidden = true; reel.classList.remove('ended'); draw(); });
     video.addEventListener('pause', draw);
+    video.addEventListener('volumechange', draw);
     video.addEventListener('ended', () => { draw(); showAgain('Xem lại'); });
-    video.addEventListener('error', () => reel.replaceChildren(...kids));
+    video.addEventListener('error', () => { off(); reel.replaceChildren(...kids); });
     reel.replaceChildren(video, bar, again);
     draw();
-    video.play().catch(() => { draw(); showAgain('Xem video'); });
+    video.play().catch(() => {
+      /* trình duyệt chặn phát có tiếng → phát không tiếng, chờ thao tác đầu tiên để bật tiếng */
+      video.muted = true; hint = true; draw();
+      EV.forEach(t => document.addEventListener(t, onFirst, true));
+      video.play().catch(() => { hint = false; draw(); showAgain('Xem video'); });
+    });
   };
   if (!intro || intro.classList.contains('gone')) start();
   else document.addEventListener('intro-done', start, { once: true });

@@ -375,47 +375,28 @@
         Học viện Báo chí và Tuyên truyền.</span></div>
   </div>
   <header class="top">
-    <div class="wrap toprow">
-      <a class="brand" href="index.html#top"><svg viewBox="0 0 64 64" aria-hidden="true">
-          <g class="orb" fill="none" stroke="#7fff00" stroke-width="3">
-            <circle cx="32" cy="32" r="29" stroke-dasharray="30 16" />
-            <circle cx="61" cy="32" r="3" fill="#7fff00" />
-          </g>
-          <path d="M30 23C25 20 20 20 15 22V43C20 41 25 42 30 45Z" fill="#fff" />
-          <path d="M34 23C39 20 44 20 49 22V43C44 41 39 42 34 45Z" fill="#7fff00" />
-        </svg><span><b>XUẤT BẢN SỐ VIỆT NAM</b><small>Hành trình của tri thức trong không gian số</small></span></a>
-      <div class="topside">
-        <button class="iconbtn" aria-label="Tìm kiếm" title="Tìm kiếm"
-          data-soon="Tìm kiếm: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <use href="#i-search" />
-          </svg></button>
-        <button class="iconbtn" aria-label="Ngôn ngữ" title="Ngôn ngữ"
-          data-soon="Ngôn ngữ: sẽ được bổ sung khi web hoàn thiện"><svg class="ic" viewBox="0 0 24 24"
-            aria-hidden="true">
-            <use href="#i-globe" />
-          </svg></button>
-        <a class="about" href="about-us.html">Chúng tôi</a>
-        <a class="about cmsbtn" href="admin/index.html" title="Hệ thống quản trị nội dung (bản mô phỏng)"><svg
-            class="ic" viewBox="0 0 24 24" aria-hidden="true">
-            <use href="#i-grid" />
-          </svg>CMS</a>
-      </div>
-    </div>
-  </header>
-  <div class="navbar">
-    <div class="wrap navrow">
-      <nav aria-label="Mục chính">
-        <a href="index.html#top" aria-current="page">Trang chủ</a>
-        <a href="tin-tuc.html">Tin tức</a>
-        <a href="mang-luoi-lien-ket.html">Mạng lưới liên kết</a>
-        <a href="tieu-diem-goc-nhin.html">Tiêu điểm &amp; Góc nhìn</a>
-        <a href="phap-ly.html">Pháp lý</a>
-        <a href="multimedia.html">Multimedia</a>
-        <a href="thu-vien-tuong-tac.html">Thư viện tương tác</a>
-      </nav>
+  <div class="wrap toprow">
+    <a class="brand" href="index.html#top"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="orb" fill="none" stroke="#7fff00" stroke-width="3"><circle cx="32" cy="32" r="29" stroke-dasharray="30 16"/><circle cx="61" cy="32" r="3" fill="#7fff00"/></g><path d="M30 23C25 20 20 20 15 22V43C20 41 25 42 30 45Z" fill="#fff"/><path d="M34 23C39 20 44 20 49 22V43C44 41 39 42 34 45Z" fill="#7fff00"/></svg><span><b>XUẤT BẢN SỐ VIỆT NAM</b><small>Hành trình của tri thức trong không gian số</small></span></a>
+    <div class="topside">
+      <button class="iconbtn" type="button" aria-label="Tìm kiếm" title="Tìm kiếm (Ctrl + K)" data-search aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button class="iconbtn langbtn" type="button" aria-label="Ngôn ngữ: Tiếng Việt" title="Ngôn ngữ" data-lang aria-haspopup="dialog" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><span class="langcode" aria-hidden="true"></span></button>
+      <a class="about" href="about-us.html">Chúng tôi</a>
+      <a class="about cmsbtn" href="admin/index.html" title="Hệ thống quản trị nội dung (bản mô phỏng)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>CMS</a>
     </div>
   </div>
+</header>
+<div class="navbar">
+  <div class="wrap navrow">
+    <nav aria-label="Mục chính">
+      <a href="index.html#top" aria-current="page">Trang chủ</a>
+      <a href="tin-tuc.html">Tin tức</a>
+      <a href="mang-luoi-lien-ket.html">Mạng lưới liên kết</a>
+      <a href="tieu-diem-goc-nhin.html">Tiêu điểm &amp; Góc nhìn</a>
+      <a href="phap-ly.html">Pháp lý</a>
+      <a href="multimedia.html">Multimedia</a>
+    </nav>
+  </div>
+</div>
   <main>
     <section class="hero">
       <div class="herofx" aria-hidden="true"><svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice">
@@ -1026,33 +1007,12 @@
         <p class="sapo">Những câu chuyện của ngành xuất bản số qua video và phóng sự: sách đi từ bản thảo đến e-book,
           sách nói, và cách người đọc Việt Nam tiếp cận tri thức trên màn hình.</p>
         <!-- Thêm video: điền đường dẫn vào data-video, ví dụ data-video="assets/video.mp4" -->
-        <div class="reel" data-video="assets/mang-luoi-video/phong-su-sach-noi-15s.mp4">
-          <svg class="backdrop" viewBox="0 0 800 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="800" height="370" fill="#0d2630" />
-            <circle cx="150" cy="90" r="190" fill="#21444f" opacity=".7" />
-            <circle cx="690" cy="320" r="210" fill="#15323d" />
-            <g class="drift">
-              <path d="M70 230l92-46 34 88z" fill="#7fff00" opacity=".85" />
-            </g>
-            <g class="drift" style="animation-delay:-3s">
-              <path d="M610 60l104 22-72 74z" fill="#fff" opacity=".22" />
-            </g>
-            <g class="drift" style="animation-delay:-5s">
-              <path d="M250 40l46 12-30 40z" fill="#7fff00" opacity=".5" />
-            </g>
-            <g class="drift" style="animation-delay:-6s">
-              <path d="M520 262l70-26 8 66z" fill="#7fff00" opacity=".35" />
-            </g>
-            <g class="drift" style="animation-delay:-2s" fill="none" stroke="#ffffff33" stroke-width="2">
-              <path
-                d="M400 120c-50-34-110-34-160-14v150c50-20 110-20 160 14 50-34 110-34 160-14V106c-50-20-110-20-160 14zv150" />
-            </g>
-          </svg>
-          <button class="playline" aria-label="Xem video phóng sự nổi bật"><span aria-hidden="true">XEM</span><span
-              class="pill" aria-hidden="true"><svg viewBox="0 0 24 24">
-                <path d="M7 4l14 8-14 8z" />
-              </svg></span><span aria-hidden="true">PHÓNG SỰ</span></button>
+        <div class="reel reelshot" data-video="assets/mang-luoi-video/phong-su-sach-noi-15s.mp4">
+          <img class="poster" src="assets/mang-luoi-video/phong-su-sach-noi-15s.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="reellabel">Phóng sự<span class="reelsub"> · Xuất bản – Công nghệ &amp; Bản quyền</span></span>
+          <button class="playline reelplay" type="button" aria-label="Phát đoạn phóng sự: Phóng sự ngắn: Đằng sau bản audiobook: Ai đang nối nhịp cho sách nói bản quyền?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
         </div>
+        <p class="reelcap"><a href="phong-su-ngan-dang-sau-ban-audiobook-ai-dang-noi-nhip-cho-sach-noi.html">Phóng sự ngắn: Đằng sau bản audiobook: Ai đang nối nhịp cho sách nói bản quyền?</a><a class="reelmore" href="phong-su-ngan-dang-sau-ban-audiobook-ai-dang-noi-nhip-cho-sach-noi.html">Đọc bài<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
     </section>
 
@@ -1144,7 +1104,6 @@
           <li><a href="tieu-diem-goc-nhin.html">Tiêu điểm &amp; Góc nhìn</a></li>
           <li><a href="phap-ly.html">Pháp lý</a></li>
           <li><a href="multimedia.html">Multimedia</a></li>
-          <li><a href="thu-vien-tuong-tac.html">Thư viện tương tác</a></li>
           <li><a href="about-us.html">Chúng tôi</a></li>
         </ul>
       </div>

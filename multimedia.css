@@ -281,3 +281,59 @@
 }
 .mxps .mxbig .o{-webkit-text-stroke-color:var(--elec)}
 .mxjr .mxbig .o{-webkit-text-stroke-color:#fff}
+
+/* ---------- THƯ VIỆN TƯƠNG TÁC (yêu cầu 13/12): khối giới thiệu giữa Hành trình và Mini quiz, dẫn sang trang riêng
+   thu-vien-tuong-tac.html. Theo code mẫu chen-vao-multimedia.html của nhóm, đổi sang màu và chữ của Multimedia.
+   Mọi quy tắc nằm trong .mxlib nên không ảnh hưởng khối khác. Hiệu ứng hiện dần khi cuộn: multimedia.js (khối 6). ---------- */
+.mxlib{color:#fff;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--elec) 0%,#241c95 18%,#1a1466 55%,var(--uni) 100%)}
+.mxlib .mxlibfx{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 76% 46%,#5a4dff88 0%,transparent 56%),radial-gradient(ellipse at 6% 92%,#8f6bff40 0%,transparent 46%)}
+.mxlib .mxlibgrid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,5vw,72px);align-items:center}
+.mxlib .mxbig{font-size:clamp(3rem,6.3vw,5.9rem);color:#fff;margin-bottom:26px;word-spacing:.14em}
+.mxlib .mxbig .o{display:block;-webkit-text-stroke-color:var(--lime2)}
+.mxlib .mxliblead{font-size:clamp(1.12rem,1.9vw,1.42rem);line-height:1.45;font-weight:700;color:var(--lime2);margin:0 0 12px}
+.mxlib .mxlibdesc{font-size:1.02rem;line-height:1.7;color:#d9d4ff;margin:0;max-width:46ch}
+.mxlib .mxlibmeta{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px;padding:0;list-style:none}
+.mxlib .mxlibmeta li{border:1.5px solid #ffffff55;border-radius:99px;padding:6px 14px;font-size:.82rem;font-weight:600;color:#fff;background:#ffffff10}
+.mxlib .mxlibcta{display:inline-flex;align-items:center;gap:22px;background:var(--lime2);color:var(--uni);text-decoration:none;font-weight:700;font-size:1rem;padding:15px 24px;border-radius:99px;box-shadow:5px 5px 0 var(--pink);transition:translate .2s,box-shadow .2s}
+.mxlib .mxlibcta span{font-size:1.15rem;transition:translate .2s}
+.mxlib .mxlibcta:hover,.mxlib .mxlibcta:focus-visible{translate:-2px -2px;box-shadow:8px 8px 0 var(--pink)}
+.mxlib .mxlibcta:hover span{translate:4px 0}
+.mxlib a:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.mxlib .mxlibnote{font-size:.82rem;color:#b9b2ff;margin:16px 0 0}
+.mxlib .mxlibshot{display:block;min-width:0;position:relative;padding:12px 12px 14px;border-radius:26px;background:var(--uni2);border:2px solid var(--lime2);box-shadow:0 0 0 6px #c8ff4d14,0 0 38px #c8ff4d40,12px 12px 0 var(--pink);color:#fff;text-decoration:none;rotate:1.3deg;transition:rotate .25s,translate .25s,box-shadow .25s}
+.mxlib .mxlibshot:hover,.mxlib .mxlibshot:focus-visible{rotate:0deg;translate:0 -4px;box-shadow:0 0 0 8px #c8ff4d1f,0 0 54px #c8ff4d66,14px 14px 0 var(--pink)}
+.mxlib .mxlibbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 4px 12px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#dcd8ff}
+.mxlib .mxlibdots{display:flex;gap:6px}
+.mxlib .mxlibdots i{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.mxlib .mxlibdots i:nth-child(2){background:#ffc84d}
+.mxlib .mxlibdots i:nth-child(3){background:var(--lime2)}
+.mxlib .mxlibimg{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid #c8ff4d80;background:#0e0b3a}
+.mxlib .mxlibimg img{display:block;width:100%;height:auto;transition:scale .5s}
+.mxlib .mxlibshot:hover .mxlibimg img{scale:1.03}
+.mxlib .mxlibplay{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px;border-radius:50%;background:var(--lime2);color:var(--uni);display:grid;place-items:center;box-shadow:0 0 0 12px #c8ff4d40;transition:scale .25s,box-shadow .25s}
+.mxlib .mxlibplay svg{width:32px;height:32px;fill:currentColor;margin-left:5px}
+.mxlib .mxlibshot:hover .mxlibplay{scale:1.08;box-shadow:0 0 0 20px #c8ff4d33}
+.mxlib .mxlibfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px 0;font-size:.85rem;color:#e7e2ff}
+.mxlib .mxlibfoot b{color:var(--lime2);letter-spacing:.06em;text-transform:uppercase}
+/* hiện dần khi cuộn tới (chỉ khi có JS: multimedia.js thêm .rv rồi .in) */
+.mxlib.rv .mxlibtext,.mxlib.rv .mxlibshot{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s ease,rotate .25s,box-shadow .25s}
+.mxlib.rv .mxlibshot{transition-delay:.12s,.12s,0s,0s}
+.mxlib.rv.in .mxlibtext,.mxlib.rv.in .mxlibshot{opacity:1;translate:0 0}
+.mxlib.rv.in .mxlibshot:hover{translate:0 -4px}
+@media(max-width:960px){
+  .mxlib .mxlibgrid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .mxlib .mxlibshot{max-width:640px;rotate:0deg}
+}
+@media(max-width:640px){
+  .mxlib .mxbig{font-size:clamp(2.6rem,12.5vw,4rem)}
+  .mxlib .mxlibmeta{margin:18px 0 22px}
+  .mxlib .mxlibshot{padding:9px 9px 11px;border-radius:20px;box-shadow:0 0 0 5px #c8ff4d14,0 0 30px #c8ff4d40,8px 8px 0 var(--pink)}
+  .mxlib .mxlibplay{width:62px;height:62px;margin:-31px}
+  .mxlib .mxlibplay svg{width:26px;height:26px}
+  .mxlib .mxlibfoot{font-size:.78rem}
+  .mxlib .mxlibbar{font-size:.6rem;letter-spacing:.06em;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mxlib .mxlibshot,.mxlib .mxlibcta,.mxlib .mxlibimg img,.mxlib .mxlibplay{transition:none}
+  .mxlib.rv .mxlibtext,.mxlib.rv .mxlibshot{opacity:1;translate:none;transition:none}
+}

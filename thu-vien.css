@@ -379,3 +379,8 @@
 @media(prefers-reduced-motion:reduce){
   .tvpage *{animation:none!important;transition:none!important}
 }
+/* 13/12: nút quay lại Multimedia ở đầu trang (thư viện giờ nằm trong Multimedia, không còn trên menu chính) */
+.tvpage .tvback{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:8px 16px 8px 12px;border:1.5px solid #ffffff40;border-radius:99px;background:#ffffff10;color:var(--text);text-decoration:none;font-size:.86rem;font-weight:600;transition:background .2s,border-color .2s,color .2s}
+.tvpage .tvback .ic{width:18px;height:18px}
+.tvpage .tvback:hover,.tvpage .tvback:focus-visible{background:var(--lime2);border-color:var(--lime2);color:#15123a}
+@media(max-width:640px){.tvpage .tvback{margin-bottom:16px;font-size:.8rem}}
