@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>Hạn mức khóa Groq – nội bộ</title>
+  <!-- Trang ẩn (yêu cầu 15/12): không có liên kết ở đâu trên web, không vào sitemap/tìm kiếm.
+       Mở bằng: https://www.xbsvn.io.vn/kiem-han-muc.html#ma=<MÃ> (mã đặt trong biến Vercel KIEM_HAN_MUC_MA).
+       Số liệu lấy từ api/han-muc.js – đọc chú thích đầu tệp đó để biết Groq cho xem được gì. -->
+  <style>
+    :root {
+      --night: #071722; --teal: #15323d; --ink: #122b34; --muted: #566b72; --line: #e1e9ea; --mist: #f4f7f7;
+      --lime: #7fff00; --lime-deep: #438a00;
+      --good: #0aac23; --good-track: #dcf3df; --warn: #fbb315; --warn-track: #fdf0cf;
+      --serious: #f18a59; --serious-track: #fde5d9; --crit: #dc3c3d; --crit-track: #f9dcdc;
+      --font: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--mist); line-height: 1.5; }
+    .khung { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .dau { background: var(--night); color: #fff; padding: 28px 0 24px; }
+    .dau .khung { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between; }
+    .nhan-noi-bo { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--night); background: var(--lime); border-radius: 999px; padding: 2px 10px; }
+    h1 { font-size: 1.6rem; line-height: 1.25; margin: 10px 0 4px; }
+    .dau p { margin: 0; color: #c5d3d6; font-size: .92rem; }
+    .nut { display: flex; flex-wrap: wrap; gap: 10px; }
+    button { font: inherit; font-weight: 600; font-size: .9rem; border-radius: 10px; padding: 9px 16px; cursor: pointer; border: 1px solid transparent; }
+    button:disabled { opacity: .45; cursor: default; filter: saturate(.4); }
+    .chinh { background: var(--lime); color: var(--night); }
+    .phu { background: transparent; color: #fff; border-color: #ffffff55; }
+    .dau .chi-phi { flex-basis: 100%; font-size: .8rem; color: #9fb3b8; margin: 0; }
+    main.khung { padding-top: 24px; padding-bottom: 48px; }
+    #bao { margin: 0 0 18px; padding: 12px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+    #bao.loi { border-color: var(--crit); background: #fff6f6; }
+    #bao:empty { display: none; }
+    .nhap-ma { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; max-width: 520px; }
+    .nhap-ma label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .nhap-ma .hang { display: flex; gap: 10px; }
+    .nhap-ma input { flex: 1; min-width: 0; font: inherit; padding: 9px 12px; border: 1px solid #c4d1d4; border-radius: 10px; }
+    .nhap-ma .chinh { background: var(--teal); color: #fff; }
+    .nhap-ma p { margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+    .tong { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+    .o { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .o b { display: block; font-size: 1.7rem; line-height: 1.15; }
+    .o span { font-size: .84rem; color: var(--muted); }
+    .luc { font-size: .85rem; color: var(--muted); margin: 0 0 18px; }
+    .luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+    .the { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+    .the > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 6px; }
+    .the h2 { font-size: 1.1rem; margin: 0; }
+    .the code { font-size: .8rem; color: var(--muted); background: var(--mist); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+    .mh { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+    .mh-dau { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; margin-bottom: 10px; }
+    .mh-ten { font-weight: 600; font-size: .92rem; }
+    .tt { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; border-radius: 999px; padding: 2px 10px 2px 8px; background: var(--mist); }
+    .tt::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .tt.tot { color: #0b6b1c; } .tt.tot::before { background: var(--good); }
+    .tt.vua { color: #7a5600; } .tt.vua::before { background: var(--warn); }
+    .tt.nang { color: #8a3d17; } .tt.nang::before { background: var(--serious); }
+    .tt.hong { color: #a32223; } .tt.hong::before { background: var(--crit); }
+    .do { margin-bottom: 10px; }
+    .do-dau { display: flex; justify-content: space-between; gap: 10px; font-size: .86rem; }
+    .do-dau span { color: var(--muted); }
+    .do-dau b { font-variant-numeric: tabular-nums; }
+    .thanh { height: 8px; border-radius: 999px; background: var(--good-track); margin: 5px 0 3px; overflow: hidden; }
+    .thanh i { display: block; height: 100%; border-radius: 999px; background: var(--good); min-width: 0; }
+    .thanh.vua { background: var(--warn-track); } .thanh.vua i { background: var(--warn); }
+    .thanh.hong { background: var(--crit-track); } .thanh.hong i { background: var(--crit); }
+    .do-phu { font-size: .78rem; color: var(--muted); }
+    .ghi { font-size: .84rem; margin: 6px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--mist); }
+    .ghi.hong { background: #fff1f1; }
+    .ghi.vua { background: #fff8e6; }
+    .ghi small { display: block; color: var(--muted); margin-top: 4px; word-break: break-word; }
+    .giai { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 6px 18px; }
+    .giai summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+    .giai li { margin-bottom: 8px; font-size: .9rem; }
+    .giai a { color: var(--teal); font-weight: 600; }
+    @media (max-width: 720px) {
+      .tong { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .luoi { grid-template-columns: 1fr; }
+      h1 { font-size: 1.35rem; }
+      .khung { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dau">
+    <div class="khung">
+      <div>
+        <span class="nhan-noi-bo">Nội bộ</span>
+        <h1>Hạn mức các khóa Groq</h1>
+        <p>Chatbox AI và dịch tự động của xbsvn.io.vn dùng chung các khóa này.</p>
+      </div>
+      <div class="nut">
+        <button type="button" class="chinh" id="kiem-lai" disabled>Kiểm lại</button>
+        <button type="button" class="phu" id="doi-che-do" disabled>Kiểm cả 3 mô hình</button>
+      </div>
+      <p class="chi-phi" id="chi-phi">Mỗi lần đo tốn 1 lượt gọi Groq cho mỗi khóa và mỗi mô hình. Kết quả được nhớ 60 giây.</p>
+    </div>
+  </header>
+
+  <main class="khung">
+    <form class="nhap-ma" id="nhap-ma" hidden>
+      <label for="o-ma">Mã xem trang</label>
+      <div class="hang">
+        <input id="o-ma" type="password" autocomplete="off" spellcheck="false" required>
+        <button type="submit" class="chinh">Xem</button>
+      </div>
+      <p>Mã nằm trong biến môi trường <code>KIEM_HAN_MUC_MA</code> trên Vercel. Đường dẫn đầy đủ có dạng
+        <code>…/kiem-han-muc.html#ma=MÃ</code>.</p>
+    </form>
+
+    <div id="bao" role="status" aria-live="polite"></div>
+
+    <section id="ket-qua" hidden>
+      <div class="tong" id="tong"></div>
+      <p class="luc" id="luc"></p>
+      <div class="luoi" id="luoi"></div>
+    </section>
+
+    <details class="giai" open>
+      <summary>Đọc số liệu thế nào</summary>
+      <ul>
+        <li><b>Lượt gọi còn hôm nay</b>: số lần còn được gọi mô hình đó trong ngày (Groq gọi là RPD). Một câu hỏi chatbox hoặc một lô dịch là 1 lượt.</li>
+        <li><b>Token còn trong phút này</b>: số token còn được dùng trong phút hiện tại (TPM). Hết thì chờ vài giây đến một phút là có lại.</li>
+        <li><b>Groq không cho xem số token còn lại trong ngày</b> (TPD, gói miễn phí khoảng 200.000 token/ngày cho mỗi mô hình). Chỉ khi đã hết, Groq mới báo
+          “đã dùng X / Y”; trang hiện con số đó ngay dưới mô hình bị hết. Muốn xem chính xác đã dùng bao nhiêu token hôm nay: chủ tài khoản đăng nhập
+          <a href="https://console.groq.com/dashboard/usage" target="_blank" rel="noopener noreferrer">Groq Console → Usage</a>; hạn mức của tài khoản ở
+          <a href="https://console.groq.com/settings/limits" target="_blank" rel="noopener noreferrer">Settings → Limits</a>.</li>
+        <li><b>Hạn mức tính theo tài khoản Groq, không theo khóa.</b> Nhiều khóa tạo trong cùng một tài khoản dùng chung một hạn mức: số liệu của chúng
+          gần như trùng nhau, lượt còn lại giảm đúng 1 sau mỗi khóa vừa đo. Trang ghi “có thể cùng tài khoản” khi thấy dấu hiệu này.</li>
+        <li><b>Mỗi lần đo tốn lượt thật</b>: trang gửi cho mỗi khóa một câu hỏi 1 chữ và chỉ nhận 1 token trả lời, tức 1 lượt gọi và vài chục token mỗi khóa,
+          mỗi mô hình. Vì vậy mặc định chỉ đo mô hình chính (gpt-oss-120b, mô hình chatbox dùng trước tiên). Trong 60 giây sau một lần đo, bấm “Kiểm lại” chỉ hiện lại số cũ, không tốn thêm lượt.</li>
+        <li>Thứ tự khóa (Khóa 1, 2, 3…) trùng với số “khoa” mà chatbox ghi lại, đọc theo thứ tự biến <code>GROQ_API_KEY</code>, <code>GROQ_API_KEY_1</code> … <code>GROQ_API_KEY_20</code>. Trang chỉ hiện 4 ký tự cuối của khóa.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script>
+  (() => {
+    const API = '/api/han-muc';
+    const $ = id => document.getElementById(id);
+    const so = n => n == null ? '–' : Number(n).toLocaleString('vi-VN');
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const thoiGian = g => {
+      if (g == null || !isFinite(g)) return '';
+      g = Math.max(0, Math.round(g));
+      if (g < 60) return g + ' giây';
+      const gio = Math.floor(g / 3600), phut = Math.floor(g % 3600 / 60), giay = g % 60;
+      if (gio) return gio + ' giờ' + (phut ? ' ' + phut + ' phút' : '');
+      return phut + ' phút' + (giay ? ' ' + giay + ' giây' : '');
+    };
+    const tenMoHinh = id => id.replace(/^openai\//, '').replace(/^qwen\//, '');
+
+    /* mã: lấy từ #ma=… (hoặc #…) trên đường dẫn, nếu không có thì từ ô nhập (nhớ trong tab này) */
+    const maTuDuongDan = () => {
+      const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+      return (h.startsWith('ma=') ? h.slice(3) : h).trim();
+    };
+    let ma = maTuDuongDan() || sessionStorage.getItem('han-muc-ma') || '';
+    let cheDo = 'chinh', dem = null, dangDo = false, soKhoa = 0;
+
+    const bao = (html, loi) => { $('bao').innerHTML = html; $('bao').className = loi ? 'loi' : ''; };
+    const hienNhapMa = hien => { $('nhap-ma').hidden = !hien; if (hien) setTimeout(() => $('o-ma').focus(), 0); };
+    const capNhatNut = conGiay => {
+      $('kiem-lai').disabled = dangDo || conGiay > 0 || !ma;
+      $('kiem-lai').textContent = dangDo ? 'Đang đo…' : conGiay > 0 ? 'Kiểm lại (' + conGiay + ' giây)' : 'Kiểm lại';
+      $('doi-che-do').disabled = dangDo || !ma;
+      $('doi-che-do').textContent = cheDo === 'tat-ca' ? 'Chỉ đo mô hình chính' : 'Kiểm cả 3 mô hình';
+      if (soKhoa) $('chi-phi').textContent = 'Mỗi lần đo tốn 1 lượt gọi Groq cho mỗi khóa và mỗi mô hình: mô hình chính = ' + soKhoa +
+        ' lượt, cả 3 mô hình = ' + soKhoa * 3 + ' lượt. Kết quả được nhớ 60 giây.';
+    };
+    const demNguoc = giay => {
+      clearInterval(dem);
+      let con = giay;
+      capNhatNut(con);
+      dem = setInterval(() => { con--; capNhatNut(con); if (con <= 0) clearInterval(dem); }, 1000);
+    };
+
+    /* tình trạng một ô khóa × mô hình → [lớp màu, nhãn] (màu luôn đi kèm chữ) */
+    const tiLe = o => o && o.tran ? o.con / o.tran : null;
+    const tinhTrang = r => {
+      if (r.trang_thai === 'con') {
+        const a = tiLe(r.luot_ngay), b = tiLe(r.token_phut);
+        if ((a != null && a <= 0.1) || (r.luot_ngay && r.luot_ngay.con === 0)) return ['vua', 'Sắp hết lượt hôm nay'];
+        if (b != null && b <= 0.1) return ['vua', 'Sắp hết token phút này'];
+        return ['tot', 'Còn dùng được'];
+      }
+      if (r.trang_thai === 'het-luot') {
+        const l = r.han && r.han.loai;
+        if (l === 'TPM' || l === 'RPM') return ['vua', 'Tạm hết trong phút này'];
+        if (l === 'TPD') return ['hong', 'Hết token hôm nay'];
+        if (l === 'RPD') return ['hong', 'Hết lượt gọi hôm nay'];
+        return ['hong', 'Hết lượt'];
+      }
+      return ({
+        'khoa-sai': ['hong', 'Khóa sai hoặc đã bị xóa'],
+        'bi-chan': ['hong', 'Bị chặn dùng mô hình này'],
+        'cham-chi-tieu': ['hong', 'Chạm trần chi tiêu tháng'],
+        'khong-co-mo-hinh': ['nang', 'Groq không còn mô hình này'],
+        'groq-qua-tai': ['nang', 'Groq đang quá tải'],
+        'loi-mang': ['nang', 'Không đo được'],
+        'bo-qua': ['nang', 'Chưa kịp đo']
+      })[r.trang_thai] || ['nang', 'Lỗi khi đo'];
+    };
+    const doLuong = (ten, o, phu) => {
+      if (!o) return '';
+      const t = tiLe(o), pt = t == null ? 0 : Math.max(0, Math.min(100, t * 100));
+      const lop = t == null ? '' : t <= 0.1 ? 'hong' : t <= 0.3 ? 'vua' : '';
+      const dl = o.dat_lai_giay != null && o.dat_lai_giay > 0 ? phu + ' ' + thoiGian(o.dat_lai_giay) : '';
+      return '<div class="do"><div class="do-dau"><span>' + ten + '</span><b>' + so(o.con) + ' / ' + so(o.tran) + '</b></div>' +
+        '<div class="thanh ' + lop + '" role="img" aria-label="' + ten + ': còn ' + so(o.con) + ' trên ' + so(o.tran) + '"><i style="width:' + pt.toFixed(1) + '%"></i></div>' +
+        (dl ? '<div class="do-phu">' + dl + '</div>' : '') + '</div>';
+    };
+    const ghiChu = r => {
+      let s = '';
+      if (r.han) {
+        const ten = { TPD: 'token trong ngày', RPD: 'lượt gọi trong ngày', TPM: 'token trong phút', RPM: 'lượt gọi trong phút' }[r.han.loai] || r.han.loai;
+        s += '<p class="ghi ' + (r.han.loai.endsWith('D') ? 'hong' : 'vua') + '">Đã dùng ' + so(r.han.da_dung) + ' / ' + so(r.han.tran) + ' ' + ten +
+          ' (' + esc(r.han.loai) + ')' + (r.cho_giay ? '. Dùng lại được sau khoảng ' + thoiGian(r.cho_giay) : '') + '.</p>';
+      } else if (r.trang_thai === 'het-luot') {
+        s += '<p class="ghi hong">Groq báo hết lượt' + (r.cho_giay ? ', dùng lại được sau khoảng ' + thoiGian(r.cho_giay) : '') + '.</p>';
+      }
+      if (r.thong_bao && !r.han) s += '<p class="ghi"><small>Groq báo: ' + esc(r.thong_bao) + '</small></p>';
+      return s;
+    };
+
+    const ve = d => {
+      soKhoa = d.khoa.length;
+      const theoKhoa = {};
+      d.ket_qua.forEach(r => { (theoKhoa[r.khoa] = theoKhoa[r.khoa] || []).push(r); });
+
+      /* dấu hiệu cùng tài khoản: cùng mô hình, cùng trần, lượt còn lại của khóa sau ít hơn khóa trước đúng 1;
+         hoặc Groq báo cùng mã tổ chức (org) */
+      const chung = {};
+      d.mo_hinh.forEach(m => {
+        const ds = d.ket_qua.filter(r => r.mo_hinh === m);
+        for (let i = 1; i < ds.length; i++) {
+          const a = ds[i - 1], b = ds[i];
+          const giam1 = a.luot_ngay && b.luot_ngay && a.luot_ngay.tran === b.luot_ngay.tran && a.luot_ngay.con - b.luot_ngay.con === 1;
+          const cungOrg = a.to_chuc && a.to_chuc === b.to_chuc;
+          if (giam1 || cungOrg) (chung[b.khoa] = chung[b.khoa] || new Set()).add(a.khoa);
+        }
+      });
+
+      let tot = 0, het = 0, loi = 0;
+      $('luoi').innerHTML = d.khoa.map(k => {
+        const ds = theoKhoa[k.so] || [];
+        const dong = ds.map(r => {
+          const [lop, nhan] = tinhTrang(r);
+          if (lop === 'tot') tot++; else if (r.trang_thai === 'het-luot' || lop === 'vua') het++; else loi++;
+          return '<div class="mh"><div class="mh-dau"><span class="mh-ten">' + esc(tenMoHinh(r.mo_hinh)) + '</span>' +
+            '<span class="tt ' + lop + '">' + nhan + '</span></div>' +
+            doLuong('Lượt gọi còn hôm nay', r.luot_ngay, 'Đặt lại sau') +
+            doLuong('Token còn trong phút này', r.token_phut, 'Đặt lại sau') +
+            ghiChu(r) +
+            (r.to_chuc ? '<p class="ghi"><small>Tài khoản Groq: org ' + esc(r.to_chuc) + '</small></p>' : '') +
+            '</div>';
+        }).join('');
+        const cung = chung[k.so] ? '<p class="ghi"><small>Có thể cùng tài khoản Groq với khóa ' + [...chung[k.so]].join(', ') +
+          ' (dùng chung hạn mức).</small></p>' : '';
+        return '<article class="the"><header><h2>Khóa ' + k.so + '</h2><code>' + esc(k.bien) + ' · ' + esc(k.duoi) + '</code></header>' + dong + cung + '</article>';
+      }).join('');
+
+      const o = (so_, nhan) => '<div class="o"><b>' + so_ + '</b><span>' + nhan + '</span></div>';
+      $('tong').innerHTML = o(d.khoa.length, 'khóa trên máy chủ') + o(tot, 'ô còn dùng được') + o(het, 'ô hết / sắp hết lượt') + o(loi, 'ô lỗi');
+      const luc = new Date(d.luc).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      $('luc').textContent = 'Đo lúc ' + luc + ' · ' + (d.mo_hinh.length > 1 ? 'cả ' + d.mo_hinh.length + ' mô hình' : 'mô hình chính ' + tenMoHinh(d.mo_hinh[0])) +
+        (d.bo_dem ? ' · số liệu nhớ từ lần đo trước, chưa tốn thêm lượt' : '') + '.';
+      $('ket-qua').hidden = false;
+    };
+
+    const LOI = {
+      'chua-dat-ma': 'Chưa đặt mã xem trang. Người giữ dự án Vercel cần thêm biến môi trường <code>KIEM_HAN_MUC_MA</code> (ít nhất 12 ký tự) rồi Redeploy.',
+      'ma-qua-ngan': 'Mã trong biến <code>KIEM_HAN_MUC_MA</code> ngắn quá: cần ít nhất 12 ký tự. Sửa biến trên Vercel rồi Redeploy.',
+      'chua-cau-hinh': 'Máy chủ chưa có khóa Groq nào (biến <code>GROQ_API_KEY</code>, <code>GROQ_API_KEY_1</code>…).',
+      'sai-nguon': 'Yêu cầu không đến từ trang của web.'
+    };
+    const kiem = async () => {
+      if (!ma) { hienNhapMa(true); return; }
+      dangDo = true; capNhatNut(0);
+      bao('Đang đo hạn mức' + (cheDo === 'tat-ca' ? ' cả 3 mô hình' : ' mô hình chính') + '… (thường mất vài giây)');
+      let r, d = {};
+      try {
+        r = await fetch(API + '?mo-hinh=' + cheDo, { headers: { 'x-ma': ma }, cache: 'no-store' });
+        d = await r.json().catch(() => ({}));
+      } catch (e) { r = null; }
+      dangDo = false;
+      if (!r) { bao('Không gọi được ' + API + '. Kiểm tra mạng rồi thử lại.', true); capNhatNut(0); return; }
+      if (r.ok && d.ok) {
+        sessionStorage.setItem('han-muc-ma', ma);
+        hienNhapMa(false); bao('');
+        ve(d); demNguoc(d.kiem_lai_sau || 0);
+        return;
+      }
+      capNhatNut(0);
+      if (d.error === 'thieu-ma' || d.error === 'sai-ma') {
+        sessionStorage.removeItem('han-muc-ma');
+        ma = ''; capNhatNut(0); hienNhapMa(true);
+        bao(d.error === 'sai-ma' ? 'Mã không đúng' + (d.con_lan != null ? ' (còn ' + d.con_lan + ' lần thử trước khi bị khóa 15 phút)' : '') + '.' : 'Nhập mã để xem.', d.error === 'sai-ma');
+        return;
+      }
+      if (d.error === 'sai-qua-nhieu') { hienNhapMa(false); bao('Nhập sai mã quá nhiều lần. Thử lại sau khoảng ' + thoiGian(d.cho_giay) + '.', true); return; }
+      bao(LOI[d.error] || ('Máy chủ trả lỗi ' + r.status + (d.error ? ' (' + esc(d.error) + ')' : '') + '.'), true);
+    };
+
+    $('nhap-ma').addEventListener('submit', e => { e.preventDefault(); ma = $('o-ma').value.trim(); $('o-ma').value = ''; kiem(); });
+    $('kiem-lai').addEventListener('click', kiem);
+    $('doi-che-do').addEventListener('click', () => { cheDo = cheDo === 'tat-ca' ? 'chinh' : 'tat-ca'; kiem(); });
+    window.addEventListener('hashchange', () => { const m = maTuDuongDan(); if (m && m !== ma) { ma = m; kiem(); } });
+    capNhatNut(0);
+    kiem();
+  })();
+  </script>
+</body>
+</html>

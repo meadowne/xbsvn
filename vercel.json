@@ -32,6 +32,9 @@
     },
     "api/dich.js": {
       "maxDuration": 30
+    },
+    "api/han-muc.js": {
+      "maxDuration": 30
     }
   }
 }
